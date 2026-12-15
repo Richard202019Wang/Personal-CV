@@ -20,3 +20,8 @@ https://unsplash.com/photos/gHH7hlk3f9o
 Photos illustrate a fictional notebook. Captions, venues and events belong to the example.
 For font credits, see caveat-license.txt, fraunces-license.txt and dm-sans-license.txt.
 GitHub mark identifies links to GitHub.
+
+Portfolio photo
+toronto.webp · Manas Kale
+https://unsplash.com/photos/UWkDiZkcD80
+https://unsplash.com/license

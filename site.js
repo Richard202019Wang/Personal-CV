@@ -6,10 +6,10 @@
     const light = theme === 'light';
     $('theme').querySelector('use').setAttribute('href', light ? '#moon' : '#sun');
     $('theme').setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
-    document.querySelector('meta[name="theme-color"]').content = light ? '#f8faff' : '#080b12';
-    window.dispatchEvent(new Event('palette'));
-    try { localStorage.setItem('portfolio-theme', theme); } catch {}
+    document.querySelector('meta[name="theme-color"]').content = light ? '#fffdf8' : '#211f1b';
+    try { localStorage.setItem('notebook-theme', theme); } catch {}
   }
+  try { root.dataset.theme = localStorage.getItem('notebook-theme') === 'dark' ? 'dark' : 'light'; } catch {}
   setTheme(root.dataset.theme);
   $('theme').onclick = () => setTheme(root.dataset.theme === 'light' ? 'dark' : 'light');
   function menu(open) {
@@ -29,7 +29,7 @@
   document.querySelector('header').addEventListener('focusout', e => {
     if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) menu(false);
   });
-  matchMedia('(max-width:760px)').addEventListener('change', () => menu(false));
+  matchMedia('(max-width:850px)').addEventListener('change', () => menu(false));
   const links = Array.from($('nav').querySelectorAll('a'));
   function track() {
     for (const link of links) {

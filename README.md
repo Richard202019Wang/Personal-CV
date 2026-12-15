@@ -1,26 +1,19 @@
-# Richard Wang · Engineering portfolio
+# Richard Wang · Software engineering
 
 [Open the portfolio](https://richard202019wang.github.io/Personal-CV/) · [Download the résumé](https://richard202019wang.github.io/Personal-CV/resume.pdf)
 
-![Richard Wang — Backend systems, developer tools and applied AI](assets/preview.png)
+![Richard Wang — Software developer in Toronto](assets/preview.png)
 
-The site presents my work on Memora, student response prediction, TFClub and part-of-speech tagging. Expand the Memora comparison to see how I chose a local reader for a 16 GB laptop.
+My portfolio opens with my work at Geotab and Alphawave Semi. The two featured projects explore how to check a BigQuery data source before querying it and how to trace an answer back to a note in Memora.
 
 ## Run locally
 
-Open `index.html` or serve the repository from the project root.
-
-```sh
-python3 -m http.server 8000 --bind 127.0.0.1
-```
-
-Open [localhost](http://127.0.0.1:8000). GitHub Pages publishes the root of `main`. The site has no build step, third-party scripts, analytics or network calls to an AI model.
+Open `index.html` or run `python3 -m http.server 8000 --bind 127.0.0.1` in this directory, then open [localhost](http://127.0.0.1:8000). GitHub Pages publishes the root of `main`. No build step, analytics, or external fonts are required.
 
 ## Maintain
 
-- Update the experience and project text in `index.html` and the public `resume.pdf` together.
-- `site.js` handles theme, navigation, screenshots and copying the contact email. `figure.js` projects parametric curves onto canvas. Drag to rotate, change the curve with the arrows or pause motion. Reduced motion is respected.
-- Keep [Memora evaluation results](https://github.com/Richard202019Wang/Memora/blob/main/docs/evaluation/README.md) scoped to evidence selection from fixed candidates.
-- Check keyboard navigation, the mobile menu, themes, the screenshot viewer and the PDF link before publishing.
+- Update experience in `index.html` and the public `resume.pdf` together.
+- Check keyboard navigation, both themes, mobile layouts, the screenshot dialog and the PDF download.
+- Compare evidence selection results against the [Memora evaluation](https://github.com/Richard202019Wang/Memora/blob/main/docs/evaluation/README.md). These results are specific to fixed candidate notes.
 
-DM Sans is [bundled under the SIL Open Font License](assets/dm-sans-license.txt). The Memora screenshots use a fictional notebook and [credited photography](assets/credits.txt).
+The layout borrows Memora's paper colors, handwritten notes and typefaces. [Photo and font credits](assets/credits.txt) include [Manas Kale’s Toronto skyline](https://unsplash.com/photos/UWkDiZkcD80). The notebook screenshots use fictional examples.
