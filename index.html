@@ -1,48 +1,301 @@
-<!DOCTYPE html>
-
-<html data-theme="light" lang="en">
+<!doctype html>
+<html lang="en" data-theme="light">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="Canyang (Richard) Wang — software engineer in Toronto, with experience across full-stack development, backend systems, cloud infrastructure, data engineering and AI. University of Waterloo MEng, expected May 2027." name="description"/>
-<meta content="#f7f8fa" name="theme-color"/>
-<title>Richard Wang — Software Engineer</title>
-<style>
-:root{color-scheme:light;--bg:#f7f8fa;--surface:#fff;--ink:#172434;--muted:#536477;--soft:#718093;--border:#dce3eb;--accent:#12665a;--accentbg:#e9f4f0;--nav:rgba(247,248,250,.94);--shadow:0 16px 45px #1933480a;--code:#172d38;--codeink:#e1f5ee;--radius:16px;--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
-[data-theme="dark"]{color-scheme:dark;--bg:#101820;--surface:#17232e;--ink:#e9f0f6;--muted:#abbaca;--soft:#91a3b4;--border:#30414f;--accent:#82d9c3;--accentbg:#1d3b36;--nav:rgba(16,24,32,.94);--shadow:none;--code:#0a131a;--codeink:#e1f5ee}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:98px}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:5px}button:disabled{cursor:default}::selection{background:var(--accentbg);color:var(--accent)}.wrap{width:min(1120px,calc(100% - 72px));margin:auto}.nav{position:sticky;top:0;z-index:20;background:var(--nav);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}.nav-inner{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:-.035em}.nav-links{display:flex;align-items:center;gap:27px}.nav-links a{color:var(--muted);font-weight:550;font-size:13px}.nav-links a:hover,.nav-links a[aria-current=true]{color:var(--accent)}.nav-actions{display:flex;align-items:center;gap:10px}.icon-btn{display:grid;place-items:center;width:38px;height:38px;background:var(--surface);border:1px solid var(--border);border-radius:10px}.icon-btn svg,.btn svg,.social svg,.inline-icon{width:17px;height:17px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.menu-toggle{display:none}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:10px 17px;border-radius:9px;border:1px solid var(--border);font-size:13px;font-weight:650;background:var(--surface);transition:transform .18s,background .18s}.btn:hover{transform:translateY(-2px)}.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}.btn.small{min-height:38px;padding:7px 13px}.eyebrow{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.105em;color:var(--accent);display:flex;align-items:center;gap:9px}.dot{width:8px;height:8px;border-radius:50%;background:#2bad87;box-shadow:0 0 0 4px var(--accentbg)}.hero{padding:83px 0 61px;display:grid;grid-template-columns:1.22fr .78fr;gap:56px;align-items:center}.hero h1{font-size:clamp(48px,6.3vw,83px);line-height:1.01;letter-spacing:-.075em;font-weight:760;margin:22px 0 16px}.hero h1 span{display:block;color:var(--accent)}.hero .role{font-size:clamp(17px,2vw,22px);letter-spacing:-.035em;font-weight:640;margin:0 0 18px}.hero .intro{color:var(--muted);max-width:650px;font-size:16px;margin:0 0 27px;line-height:1.8}.hero-actions{display:flex;flex-wrap:wrap;gap:10px}.socials{display:flex;flex-wrap:wrap;gap:19px;margin-top:24px}.social{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--muted)}.social:hover{color:var(--accent)}.profile{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}.profile-top{padding:24px 26px 22px;display:flex;gap:15px;align-items:center;border-bottom:1px solid var(--border)}.profile-name{font-size:17px;font-weight:750;letter-spacing:-.03em}.profile-sub{color:var(--muted);font-size:12px}.profile-body{padding:9px 26px 20px}.profile-line{display:grid;grid-template-columns:94px 1fr;align-items:start;gap:12px;padding:13px 0;border-bottom:1px solid var(--border)}.profile-line:last-child{border:0;padding-bottom:6px}.profile-line dt{color:var(--soft);font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.04em;padding-top:4px}.profile-line dd{margin:0;font-weight:600;line-height:1.45;font-size:13px}.profile-line dd span{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:4px}.profile-foot{background:var(--code);color:var(--codeink);padding:18px 26px;font:12px/1.85 var(--mono)}.profile-foot .cmd{color:#8ccab7}.profile-foot .comment{color:#a7bbc3}.stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);overflow:hidden;margin-bottom:13px}.stat{padding:24px 26px}.stat+.stat{border-left:1px solid var(--border)}.stat .num{font-size:36px;line-height:1.15;font-weight:740;letter-spacing:-.06em;color:var(--accent)}.stat .label{font-size:13px;font-weight:650;margin-top:5px}.stat .context{font-size:12px;color:var(--muted);margin-top:4px}.section{padding:77px 0 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:22px;margin-bottom:24px}.section-head h2{font-size:clamp(28px,3.5vw,40px);letter-spacing:-.06em;line-height:1.14;margin:8px 0 0;font-weight:740}.section-head p{max-width:380px;color:var(--muted);font-size:13px;margin:0}.experience{display:grid;gap:15px}.job{display:grid;grid-template-columns:220px 1fr;gap:27px;border:1px solid var(--border);background:var(--surface);padding:27px 29px;border-radius:var(--radius)}.job-meta{border-right:1px solid var(--border);padding-right:19px}.company{font-size:19px;line-height:1.25;font-weight:740;letter-spacing:-.035em;margin:0 0 9px}.job-date{font:11px/1.7 var(--mono);color:var(--soft)}.job-meta .subcompany{font-size:12px;color:var(--muted);margin:0 0 8px}.job-body h3{font-size:17px;line-height:1.4;letter-spacing:-.025em;margin:0 0 12px;font-weight:700}.job-body ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}.job-body li{position:relative;padding-left:15px;color:var(--muted);font-size:14px;line-height:1.65}.job-body li::before{content:"";height:5px;width:5px;position:absolute;left:0;top:9px;border-radius:50%;background:var(--accent)}.job-body strong{color:var(--ink);font-weight:650}.tags{display:flex;flex-wrap:wrap;gap:6px;margin:17px 0 0}.tag{border:1px solid var(--border);color:var(--muted);font:11px/1.4 var(--mono);padding:5px 8px;border-radius:6px;background:var(--bg)}.job details{margin-top:11px}.job summary{color:var(--accent);font-weight:650;font-size:12px;cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:7px}.job summary::before{content:"+";font:700 15px var(--mono)}.job details[open] summary::before{content:"−"}.job details ul{margin-top:12px}.projects{display:grid;grid-template-columns:1fr 1fr;gap:17px}.project{border:1px solid var(--border);border-radius:var(--radius);padding:26px;background:var(--surface);display:flex;flex-direction:column;gap:13px}.project-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.project-top .index{color:var(--accent);font:600 11px var(--mono);letter-spacing:.07em}.project-top .date{font:11px var(--mono);color:var(--soft)}.project h3{font-size:25px;letter-spacing:-.05em;line-height:1.2;margin:0}.project .type{font-size:12px;color:var(--muted);margin:-7px 0 0}.project p{color:var(--muted);font-size:14px;margin:0}.project .result{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px;background:var(--bg);border:1px solid var(--border);border-radius:10px;margin-top:auto}.result strong{display:block;font-size:27px;line-height:1.15;color:var(--accent);letter-spacing:-.05em}.result span{display:block;font-size:11px;line-height:1.5;color:var(--muted);margin-top:4px}.project .tags{margin:0}.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.skill{border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:20px 23px}.skill h3{margin:0 0 13px;font-size:15px;letter-spacing:-.025em}.skill .tags{margin:0;gap:7px}.skill:last-child{grid-column:1/-1}.education{display:grid;grid-template-columns:1fr 1fr;gap:14px}.school{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:25px}.school .date{color:var(--soft);font:11px var(--mono)}.school h3{margin:9px 0 8px;font-size:21px;letter-spacing:-.04em;line-height:1.2}.school p{margin:0;color:var(--muted);font-size:14px}.school .note{color:var(--accent);font-size:12px;font-weight:650;margin-top:10px}.contact{margin:77px 0 38px;padding:35px 36px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);display:flex;align-items:center;justify-content:space-between;gap:25px}.contact h2{font-size:31px;line-height:1.15;letter-spacing:-.055em;margin:8px 0 9px}.contact p{margin:0;color:var(--muted);font-size:14px;max-width:580px}.contact-actions{display:flex;gap:9px;flex-wrap:wrap}.footer{border-top:1px solid var(--border);padding:22px 0 28px;color:var(--soft);font-size:12px;display:flex;justify-content:space-between;gap:12px}.footer a:hover{color:var(--accent)}.skip{position:fixed;left:10px;top:-100px;padding:10px;background:var(--surface);z-index:100}.skip:focus{top:10px}.status{font-size:12px;color:var(--accent);min-height:18px;margin-top:6px}
-@media(max-width:900px){.wrap{width:calc(100% - 48px)}.hero{grid-template-columns:1fr;gap:35px;padding-top:58px}.hero h1 span{display:inline}.profile{max-width:650px}.nav-links{gap:15px}.nav-links a{font-size:12px}.job{grid-template-columns:180px 1fr;gap:20px}.section{padding-top:60px}.contact{margin-top:60px}.stat{padding:20px}.stat .num{font-size:30px}}
-@media(max-width:650px){html{scroll-padding-top:78px}.wrap{width:calc(100% - 34px)}.nav-inner{height:62px;gap:8px}.brand{font-size:14px}.nav-links{display:none;position:absolute;top:62px;left:0;right:0;padding:17px;background:var(--surface);border-bottom:1px solid var(--border);flex-direction:column;align-items:stretch;gap:0}.nav-links.open{display:flex}.nav-links a{padding:10px 15px;font-size:14px}.menu-toggle{display:grid}.nav-actions .btn.small{display:none}.hero{padding:44px 0 33px;gap:24px}.hero h1{font-size:clamp(43px,11vw,63px);margin-top:17px}.hero h1 span{display:block}.hero .intro{font-size:15px;margin-bottom:21px}.hero-actions .btn{flex:1;min-width:135px}.socials{gap:14px;margin-top:20px}.profile-top{padding:20px}.profile-body{padding:5px 20px 17px}.profile-foot{padding:15px 20px}.stats{grid-template-columns:1fr}.stat{display:grid;grid-template-columns:115px 1fr;column-gap:12px;align-items:center;padding:15px 19px}.stat .num{grid-row:span 2;font-size:29px}.stat .label{margin:0}.stat .context{margin:2px 0 0}.stat+.stat{border-left:0;border-top:1px solid var(--border)}.section{padding-top:44px}.section-head{display:block;margin-bottom:17px}.section-head p{margin-top:9px}.job{grid-template-columns:1fr;gap:15px;padding:20px}.job-meta{border-right:0;border-bottom:1px solid var(--border);padding:0 0 12px}.company{margin-bottom:4px}.job-body h3{font-size:16px}.job-body li{font-size:13px}.projects,.skills,.education{grid-template-columns:1fr}.project,.school{padding:20px}.skill{padding:18px 20px}.project h3{font-size:23px}.contact{display:block;padding:23px;margin-top:44px}.contact-actions{margin-top:20px}.contact h2{font-size:27px}.footer{flex-wrap:wrap}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
-@media print{.nav,.hero-actions,.socials,.contact-actions,.footer,.skip{display:none}.wrap{width:100%}.hero{padding:0 0 24px;grid-template-columns:1fr 1fr;gap:25px}.hero h1{font-size:44px}.section{padding:24px 0 0}.job,.project,.school,.stat{break-inside:avoid}.contact{margin:24px 0}.profile-foot{display:none}body{background:white;color:black}.job details:not([open]){display:none}}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfcfb">
+  <title>Richard Wang — Software Engineer</title>
+  <meta name="description" content="Canyang (Richard) Wang, software developer in Toronto. Explore my work at Geotab and Alphawave Semi, a BigQuery agent and Memora, my self-hosted AI notebook.">
+  <link rel="canonical" href="https://richard202019wang.github.io/Personal-CV/">
+  <meta property="og:title" content="Richard Wang — Software Engineer">
+  <meta property="og:description" content="Software development at Geotab and Alphawave Semi, a BigQuery agent and a self-hosted AI notebook.">
+  <meta property="og:image" content="https://richard202019wang.github.io/Personal-CV/assets/preview.png">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" as="font" href="assets/dm-sans.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+  <script defer src="palette.js"></script>
 
-.profile-top{padding:25px 26px 22px;gap:0}.profile-name{font-size:19px}.brand{font-size:16px}.skills .skill:last-child{grid-column:1 / -1}
-</style>
 </head>
-<body>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  <symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.4c.58.11.79-.25.79-.56v-2.23c-3.2.69-3.87-1.35-3.87-1.35-.53-1.34-1.28-1.69-1.28-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.59.24 2.77.12 3.06.74.81 1.18 1.84 1.18 3.1 0 4.42-2.7 5.39-5.26 5.68.42.36.78 1.06.78 2.14v3.24c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .8Z"/></symbol>
+  <symbol id="in" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 10v7m4-7v7m0-4a3 3 0 0 1 6 0v4M7 6.8v.3" stroke-width="2.2"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.3 2.3m11.4 11.4L20 20M4 20l2.3-2.3M17.7 6.3 20 4"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+</svg>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav"><div class="wrap nav-inner"><a aria-label="Richard Wang, home" class="brand" href="#top"><span>Richard Wang</span></a><nav aria-label="Main navigation" class="nav-links" id="navigation"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></nav><div class="nav-actions"><a class="btn small" data-resume="" download="Canyang_Wang_Resume.pdf" href="resume.pdf">Résumé <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"></path></svg></a><button aria-label="Switch to dark mode" class="icon-btn" id="theme" title="Toggle color theme"><svg viewBox="0 0 24 24"><path d="M20.5 14.1A8.7 8.7 0 0 1 9.9 3.5 8.8 8.8 0 1 0 20.5 14.1Z"></path></svg></button><button aria-controls="navigation" aria-expanded="false" aria-label="Open menu" class="icon-btn menu-toggle" id="menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button></div></div></header>
-<main class="wrap" id="main">
-<section aria-labelledby="hero-title" class="hero" id="top"><div><div class="eyebrow"><span class="dot"></span>Open to 2027 new grad software engineering roles</div><h1 id="hero-title">Hi, I'm <span>Richard Wang.</span></h1><p class="role">Software Engineer</p><p class="intro">I build software that solves real problems, from full-stack applications and reliable systems to cloud platforms, automation and AI agents. I'm pursuing an MEng at the University of Waterloo and graduating in May 2027.</p><div class="hero-actions"><a class="btn primary" href="#experience">Explore my work <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a><a class="btn" data-resume="" download="Canyang_Wang_Resume.pdf" href="resume.pdf"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"></path></svg> Download résumé</a></div><div class="socials"><a class="social" href="https://github.com/Richard202019Wang" rel="noopener noreferrer" target="_blank"><svg viewBox="0 0 24 24"><path d="M9 19c-4 1-4-2-6-2m12 5v-4a3.5 3.5 0 0 0-1-2.7c3.3-.4 6.7-1.6 6.7-7.2a5.6 5.6 0 0 0-1.5-3.9A5.2 5.2 0 0 0 19 0s-1.3-.4-4 1.5a14 14 0 0 0-7 0C5.3-.4 4 0 4 0a5.2 5.2 0 0 0-.2 4.2A5.6 5.6 0 0 0 2.3 8c0 5.6 3.4 6.8 6.7 7.2A3.5 3.5 0 0 0 8 18v4" transform="translate(1 1) scale(.9)"></path></svg> GitHub</a><a class="social" href="https://www.linkedin.com/in/canyang-wang-758b58254" rel="noopener noreferrer" target="_blank"><svg viewBox="0 0 24 24"><rect height="18" rx="2" width="18" x="3" y="3"></rect><path d="M8 10v7m0-10v.1m4 9.9v-7m0 3a2.5 2.5 0 0 1 5 0v4"></path></svg> LinkedIn</a><a class="social" href="mailto:canyangwangrichard@gmail.com"><svg viewBox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="m3 7 9 6 9-6"></path></svg> Email</a></div></div>
-<aside aria-label="Profile at a glance" class="profile"><div class="profile-top"><div><div class="profile-name">Canyang (Richard) Wang</div><div class="profile-sub">Toronto, Ontario, Canada</div></div></div><dl class="profile-body"><div class="profile-line"><dt>Experience</dt><dd>Software Developer Intern<span>Geotab · May – Dec 2026</span></dd></div><div class="profile-line"><dt>Studying</dt><dd>University of Waterloo<span>MEng ECE (Co-op) · Expected May 2027</span></dd></div><div class="profile-line"><dt>Previously</dt><dd>University of Toronto<span>HBSc Computer Science · High Distinction</span></dd></div><div class="profile-line"><dt>Interests</dt><dd>Full-stack · Backend · Cloud &amp; DevOps · AI · Data</dd></div></dl><div class="profile-foot"><span class="cmd">$</span> build --with-purpose<br/><span class="comment">// Build. Learn. Deliver impact.</span></div></aside></section>
-<section aria-label="Selected career impact" class="stats"><div class="stat"><div class="num">72%</div><div class="label">Fewer analyzer warnings</div><div class="context">1,139 → 315 · Geotab .NET code</div></div><div class="stat"><div class="num">60+</div><div class="label">Engineers adopted automation</div><div class="context">Python workflow tools · Alphawave Semi</div></div><div class="stat"><div class="num">~95%</div><div class="label">Less AI repository context</div><div class="context">6,500 → 300 tokens per worker · Geotab</div></div></section>
-<section class="section" id="experience"><div class="section-head"><div><div class="eyebrow">01 / Experience</div><h2>Building software that ships.</h2></div><p>Production systems, developer tooling, full-stack applications, and real-world research software.</p></div><div class="experience">
-<article class="job"><div class="job-meta"><h3 class="company">Geotab</h3><div class="job-date">MAY 2026 — DEC 2026</div></div><div class="job-body"><h3>Software Developer Intern · Device Management &amp; Observability</h3><ul><li>Migrated a standalone Blazor device-configuration console into MyAdmin using ASP.NET Core, EF Core and React/TypeScript, shipping <strong>5 production pages with 4 RBAC roles</strong> to secure device and fleet-wide schema changes.</li><li>Replaced <strong>16 silent ClickHouse fallbacks</strong> with HTTP 503 errors using centralized ASP.NET Core exception handling, structured logging and retryable React error states, so dashboards distinguish outages from empty results.</li><li>Built an incremental BigQuery-to-ClickHouse pipeline using watermarks and atomic table swaps, leveraging <strong>~19,500 configuration-history records</strong> to exclude devices with intentionally disabled seatbelt detection from false-positive alerts.</li><li>Reduced .NET production-code analyzer warnings by <strong>72% (1,139 to 315)</strong> through Roslyn analyzers and code fixes, fixing 3 resource leaks and enforcing warnings-as-errors with a tested CI ratchet.</li><li>Delivered an Unleash feature-flag framework across <strong>5 repositories</strong> using C#, Helm, Terraform, Vault and Argo CD, enabling independent feature rollouts in RC and production without redeployment while isolating environment credentials.</li><li>Fixed 4 production-blocking bugs in a Python AI-worker orchestrator and built a 27-repository context catalog from 2,443 Jira tickets, cutting per-worker repository context by <strong>~95% (6,500 to 300 tokens)</strong>.</li></ul><div class="tags"><span class="tag">C# / .NET</span><span class="tag">EF Core</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Python</span><span class="tag">BigQuery</span><span class="tag">ClickHouse</span><span class="tag">GKE</span><span class="tag">Terraform</span><span class="tag">Vault</span><span class="tag">Helm</span><span class="tag">Argo CD</span><span class="tag">Unleash</span><span class="tag">AI agents</span></div></div></article>
-<article class="job"><div class="job-meta"><h3 class="company">Alphawave Semi</h3><p class="subcompany">Acquired by Qualcomm</p><div class="job-date">MAY 2023 — SEP 2024</div></div><div class="job-body"><h3>Software Engineering / DevOps</h3><ul><li>Introduced Python automation for recurring project runs, replacing manual scheduling and result analysis to cut hands-on time per run to ~one-third; adopted by <strong>60+ engineers</strong>.</li><li>Built Tcl key bindings for Synopsys chip-design tools and documented reusable CLI workflows in Confluence, accelerating repetitive ASIC/FPGA design tasks <strong>~3x</strong>.</li><li>Built Slurm/SGE utilization dashboards and a Linux-hosted per-user usage web app to improve compute allocation visibility, capacity planning and incident triage.</li></ul><div class="tags"><span class="tag">Python</span><span class="tag">Tcl</span><span class="tag">Linux</span><span class="tag">Slurm / SGE</span><span class="tag">Automation</span></div></div></article>
-<article class="job"><div class="job-meta"><h3 class="company">University of Toronto</h3><p class="subcompany">Department of Management</p><div class="job-date">SEP 2024 — APR 2025</div></div><div class="job-body"><h3>Full-Stack Developer</h3><ul><li>Built a React/Node.js recruitment platform used by <strong>20+ applicants</strong>, automating email notifications and the application-to-onboarding workflow to streamline hiring-manager reviews.</li><li>Refactored REST APIs in an undocumented React/Node.js codebase and built a mock database to validate integrations, enabling safe development and regression testing without a dedicated test environment.</li></ul><div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">REST APIs</span><span class="tag">Regression testing</span></div></div></article>
-<article class="job"><div class="job-meta"><h3 class="company">University Health Network</h3><p class="subcompany">AIRR</p><div class="job-date">JAN 2023 — DEC 2024</div></div><div class="job-body"><h3>Web Developer / Project Designer</h3><ul><li>Built a React/Node.js rehabilitation platform on Azure, piloted with <strong>10+ patients</strong>, with calendars, guided exercises and video history to support consistent at-home rehabilitation.</li><li>Integrated WebRTC and MediaPipe for remote rehabilitation sessions, reducing in-person visits and cutting clinician review time by <strong>~58%</strong>; owned the platform for 2 years through user feedback and pilot onboarding.</li></ul><div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Azure</span><span class="tag">WebRTC</span><span class="tag">MediaPipe</span></div></div></article>
-</div></section>
-<section class="section" id="projects"><div class="section-head"><div><div class="eyebrow">02 / Selected projects</div><h2>Experiments with real results.</h2></div><p>Two examples of applying evaluation, systems design and automation to practical engineering problems.</p></div><div class="projects">
-<article class="project"><div class="project-top"><span class="index">01 / AI ENGINEERING</span><span class="date">JUL 2026</span></div><h3>workflow-bq-smart</h3><p class="type">Geotab Intern Innovation Challenge</p><p>Built the core of a BigQuery AI agent skill (34/35 commits) in a five-person team. Designed a six-phase discovery and verification workflow with catalog lookups, DataHub checks and routing evaluations to avoid stale or deprecated data.</p><p>In a four-domain comparison, achieved correct authoritative answers in 4/4 domains versus 1/4 with raw CLI tooling, avoiding a 51% overcount of open Jira issues.</p><div class="result"><div><strong>62%</strong><span>Fewer requests in one A/B test</span></div><div><strong>~60%</strong><span>Lower cost in one A/B test</span></div></div><div class="tags"><span class="tag">AI agents</span><span class="tag">BigQuery</span><span class="tag">DataHub</span><span class="tag">Evaluation</span></div></article>
-<article class="project"><div class="project-top"><span class="index">02 / ADAPTIVE SYSTEMS</span><span class="date">SEP — DEC 2025</span></div><h3>SmartQueue</h3><p class="type">University of Waterloo · ECE750</p><p>Built a Django/DRF MAPE-K controller that switches FIFO/SPT scheduling and scales service counters in response to changing workloads to reduce queue wait times.</p><p>Reduced average queue wait by ~20% versus static FIFO across four paired simulations; validated behavior with JMeter load tests at 10/30/60 threads.</p><div class="result"><div><strong>~20%</strong><span>Lower average queue wait</span></div><div><strong>10/30/60</strong><span>JMeter load-test threads</span></div></div><div class="tags"><span class="tag">Django / DRF</span><span class="tag">MAPE-K</span><span class="tag">Scheduling</span><span class="tag">JMeter</span></div></article>
-</div></section>
-<section class="section" id="skills"><div class="section-head"><div><div class="eyebrow">03 / Technical toolkit</div><h2>Tools I work with.</h2></div><p>A broad toolkit spanning application development, cloud infrastructure, data systems, testing and AI engineering.</p></div><div class="skills"><article class="skill"><h3>Languages</h3><div class="tags"><span class="tag">C#</span><span class="tag">Python</span><span class="tag">Java</span><span class="tag">JavaScript / TypeScript</span><span class="tag">SQL</span><span class="tag">Bash</span><span class="tag">Tcl</span><span class="tag">R</span><span class="tag">C</span><span class="tag">C++</span></div></article><article class="skill"><h3>Frameworks &amp; APIs</h3><div class="tags"><span class="tag">ASP.NET Core / .NET</span><span class="tag">EF Core</span><span class="tag">React</span><span class="tag">Django / DRF</span><span class="tag">Node.js</span><span class="tag">Protobuf</span><span class="tag">JSON Schema</span><span class="tag">Unleash</span></div></article><article class="skill"><h3>Cloud &amp; DevOps</h3><div class="tags"><span class="tag">Kubernetes (GKE)</span><span class="tag">Docker</span><span class="tag">Terraform</span><span class="tag">Vault</span><span class="tag">Helm</span><span class="tag">Argo CD</span><span class="tag">GitLab CI/CD</span><span class="tag">OpenShift</span><span class="tag">Azure</span><span class="tag">Linux</span><span class="tag">Git</span></div></article><article class="skill"><h3>Data &amp; Observability</h3><div class="tags"><span class="tag">BigQuery</span><span class="tag">ClickHouse</span><span class="tag">PostgreSQL</span><span class="tag">Grafana</span><span class="tag">Prometheus / PromQL</span><span class="tag">Slurm / SGE</span></div></article><article class="skill"><h3>Testing</h3><div class="tags"><span class="tag">xUnit</span><span class="tag">Jest</span><span class="tag">Playwright</span><span class="tag">JMeter</span><span class="tag">Postman</span></div></article><article class="skill"><h3>AI Engineering</h3><div class="tags"><span class="tag">AI agent orchestration</span><span class="tag">Prompt engineering</span><span class="tag">Context engineering</span><span class="tag">Agent evaluations</span><span class="tag">Claude</span><span class="tag">OpenCode</span></div></article><article class="skill"><h3>Certificates</h3><div class="tags"><span class="tag">SAS Advanced Programming</span></div></article></div></section>
-<section class="section" id="education"><div class="section-head"><div><div class="eyebrow">04 / Education</div><h2>Academic background.</h2></div></div><div class="education"><article class="school"><div class="date">SEP 2025 — MAY 2027 (EXPECTED)</div><h3>University of Waterloo</h3><p>MEng, Electrical and Computer Engineering (Co-op)</p><p class="note">Expected graduation: May 2027 · Waterloo, ON</p></article><article class="school"><div class="date">SEP 2020 — JUN 2025</div><h3>University of Toronto</h3><p>HBSc, Computer Science Specialist; Statistics Minor</p><p class="note">High Distinction · Dean’s List (2020–2023, 2025)</p></article></div></section>
-<section class="contact" id="contact"><div><div class="eyebrow">05 / Contact</div><h2>Let's connect.</h2><p>I'm open to 2027 new graduate software engineering opportunities across a range of teams and domains. I’d love to connect and discuss how I can contribute.</p><a class="social" href="mailto:canyangwangrichard@gmail.com" style="margin-top:13px;word-break:break-word">canyangwangrichard@gmail.com</a><div class="status" id="copy-status" role="status"></div></div><div class="contact-actions"><a class="btn primary" href="mailto:canyangwangrichard@gmail.com">Get in touch <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a><button class="btn" id="copy">Copy email</button></div></section>
-<footer class="footer"><span>© 2026 Canyang (Richard) Wang</span><a href="#top">Back to top ↑</a></footer>
+<header>
+  <div class="wrap bar">
+    <a class="brand" aria-label="Richard Wang, home" href="#top">
+      <svg viewBox="0 0 75 36" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1 33V3h17c9 0 13 4 13 11 0 5-2.5 8-7 9.6L32 33H21L11 20v13Zm10-17h7q4 0 4-3.1t-4-3H11Zm19-13h10l4.5 17 5-17H57l5 17 4.5-17H75L66 33h-9l-4.4-15L48 33h-9Z"/></svg>
+    </a>
+    <nav id="nav" aria-label="Primary"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a></nav>
+    <div class="tools">
+      <button id="quick-trigger" type="button" aria-label="Quick actions" aria-haspopup="dialog" aria-controls="quick" aria-keyshortcuts="Meta+k Control+k" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+        <kbd aria-hidden="true">⌘ K</kbd>
+      </button>
+      <button id="theme" class="icon" aria-label="Switch to dark theme"><svg><use href="#moon"/></svg></button>
+      <a href="#contact" class="btn small">Let’s talk <svg><use href="#ne"/></svg></a>
+      <button id="menu" class="icon" aria-controls="nav" aria-expanded="false" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section class="wrap hero" aria-labelledby="title">
+    <div class="lead">
+      <p class="eyebrow"><i aria-hidden="true"></i>Software developer</p>
+      <h1 id="title">Richard Wang<span>.</span></h1>
+      <p class="summary">I build backend systems and developer tools, from fleet dashboards at <b>Geotab</b> to Python automation for <b>60+ engineers</b> at <b>Alphawave Semi</b>.</p>
+      <div class="actions">
+        <a class="btn fill" href="resume.pdf" download="Canyang_Wang_Resume.pdf">Résumé <svg><use href="#download"/></svg></a>
+        <a href="https://github.com/Richard202019Wang"><svg><use href="#git"/></svg>GitHub</a>
+        <a href="https://www.linkedin.com/in/canyang-wang-758b58254"><svg><use href="#in"/></svg>LinkedIn</a>
+      </div>
+      <p class="status"><i aria-hidden="true"></i>Open to 2027 new grad roles</p>
+    </div>
+    <figure class="cityscape">
+      <svg viewBox="0 0 584 438" role="img" aria-label="The Toronto skyline at sunset, seen through five vertical panes">
+        <defs><clipPath id="panes">
+          <rect x="0" y="121" width="75" height="207" rx="12"/>
+          <rect x="85" y="63" width="113" height="333" rx="14"/>
+          <rect x="208" y="0" width="156" height="438" rx="16"/>
+          <rect x="374" y="48" width="112" height="327" rx="14"/>
+          <rect x="496" y="112" width="88" height="191" rx="12"/>
+        </clipPath></defs>
+        <defs>
+          <clipPath id="scope"><circle id="lens" cx="275" cy="144" r="0"/></clipPath>
+          <linearGradient id="air" x1="0" y1="1" x2="1" y2="0">
+            <stop stop-color="#ff874e" stop-opacity=".1"/>
+            <stop offset=".7" stop-color="#ff5829"/>
+            <stop offset="1" stop-color="#ff7541"/>
+          </linearGradient>
+        </defs>
+        <g clip-path="url(#panes)">
+          <image href="assets/toronto.webp" width="584" height="438" preserveAspectRatio="xMidYMax slice"/>
+          <image href="assets/toronto-grid.svg" width="584" height="438" clip-path="url(#scope)"/>
+        </g>
+        <g class="scope-ring" opacity="0" fill="none" pointer-events="none">
+          <circle r="95" stroke="#fcfcfb" stroke-width="1.4"/>
+          <circle r="99" stroke="#ff7641" stroke-width="2.2" stroke-dasharray=".75 6.16"/>
+          <path stroke="#ff693a" stroke-width="2" d="M0-105v13M0 105V92M105 0H92M-105 0h13"/>
+        </g>
+        <g aria-hidden="true" class="signal" transform="translate(275 144)">
+          <circle r="15" fill="none" stroke="#ff7841" stroke-width="1.4" class="ripples"/>
+          <circle r="8" fill="#ff753f" fill-opacity=".25" stroke="#ff6a2f" stroke-width="1"/>
+          <circle r="3.8" fill="#ff6725" stroke="white" stroke-width="1.3"/>
+        </g>
+        <g class="connection" aria-hidden="true">
+          <path id="flight" d="M284 139Q404 48 530 60" stroke="url(#air)" stroke-dasharray="4 5" stroke-width="1.5" fill="none"/>
+          <g id="plane" transform="translate(530 60) rotate(6)">
+            <path fill="#ff5d22" d="M23 0-16-13l6 13-6 13Z"/>
+            <path fill="#972f14" d="m-10 0-6 13L23 0Z"/>
+            <path fill="#ff925c" d="m-10 0 33 0-34 4Z"/>
+          </g>
+        </g>
+      </svg>
+      <figcaption>
+        <svg aria-hidden="true"><use href="#pin"/></svg>Toronto, ON<span id="clock">Canada</span>
+        <span class="rule"></span>
+        <button id="blueprint" aria-label="Show blueprint" hidden>
+          <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M1 7l9-5 9 5-9 5ZM2 11l8 4 8-4m-16 4 8 4 8-4"/></svg>
+          <span>Blueprint</span>
+        </button>
+      </figcaption>
+    </figure>
+  </section>
+  <section id="experience" class="wrap area">
+    <div class="heading"><h2>Experience</h2><button class="expand" id="expand" hidden>Expand all</button></div>
+    <div class="pair">
+      <article class="job">
+        <div class="position">
+          <span class="period">May – Dec 2026</span>
+          <h3>Geotab</h3>
+          <h4>Software Developer Intern</h4><p class="sub">Device Management &amp; Observability</p>
+        </div>
+        <div class="impact"><strong>~95%</strong><span>less context per <br>AI worker</span></div>
+        <div class="description">
+        <p>I built a catalog for <b>27 repositories</b> from 2,443 Jira tickets, cutting context per AI worker from <b>6,500 to 300 tokens</b>.</p>
+        <p>I replaced <b>16 silent ClickHouse fallbacks</b> with clear errors and retry controls so fleet operators could tell a database outage from an empty result.</p>
+        <details><summary>Engineering details</summary><ul>
+          <li>Moved a Blazor console into MyAdmin, shipping five production pages with role-based access for four roles. Outages now return HTTP 503 with structured logs and retry controls.</li>
+          <li>Built an incremental BigQuery-to-ClickHouse pipeline with watermarks and atomic table swaps. About 19,500 configuration records helped suppress false alerts when seatbelt detection was intentionally disabled.</li>
+          <li>Cut Roslyn warnings by <b>72%</b> (1,139 to 315) and fixed three resource leaks. A tested CI ratchet enforces warnings-as-errors as the backlog shrinks.</li>
+          <li>Integrated Unleash across five repositories and isolated credentials in Vault. Teams could roll out features independently in RC and production without redeploying.</li>
+          <li>Fixed four release blockers in the Python service that coordinates AI workers.</li></ul>
+          <a class="textlink" href="#bigquery">See my BigQuery project <svg class="down"><use href="#arrow"/></svg></a></details>
+        </div>
+      </article>
+      <article class="job">
+        <div class="position">
+          <span class="period">May 2023 – Sep 2024</span>
+          <h3>Alphawave Semi</h3>
+          <h4>Software Engineering / DevOps</h4><p class="sub">Now part of Qualcomm</p>
+        </div>
+        <div class="impact"><strong>60+</strong><span>engineers used <br>my Python tools</span></div>
+        <div class="description">
+        <p>I built Python tools that schedule jobs and analyze the results, cutting hands-on time per run by <b>about two-thirds</b>.</p>
+        <p>My Slurm and SGE dashboards helped teams track cluster usage and plan capacity.</p>
+        <details><summary>Engineering details</summary><ul>
+          <li>Added Tcl keyboard shortcuts to Synopsys tools, making repetitive tasks about <b>3× faster</b>.</li>
+          <li>Built a Linux web app that showed per-user compute usage to help investigate cluster issues.</li>
+          <li>Documented command-line workflows in Confluence so engineers could reuse them.</li>
+        </ul></details>
+        </div>
+      </article>
+    </div>
+    <details class="more"><summary>University of Toronto <span>Full-Stack Developer</span><span class="dates">Sep 2024 – Apr 2025</span></summary>
+      <p>At the Department of Management, I gathered requirements from the client, PM and UI/UX designer for an <b>HR system used by 20+ applicants</b>. I automated the process from application to onboarding, including email invitations, reviewer notifications and team assignment on approval.</p>
+      <p>I independently developed the React and TypeScript frontend, Django REST APIs and SQLite schema. I refactored undocumented code to restrict approvals to team owners and co-owners and added composite unique constraints to prevent duplicate requests. If an invitation email fails, the API clears the pending record so the team can retry.</p>
+    </details>
+    <details class="more"><summary>University Health Network <span>Web Developer &amp; Project Designer</span><span class="dates">Jan 2023 – Dec 2024</span></summary>
+      <p>At AIRR, I built and maintained a React and Node.js home rehabilitation platform on Azure for two years. I added guided exercises and video history, then managed onboarding and feedback for a pilot with <b>10+ patients</b>.</p>
+      <p>WebRTC calls and MediaPipe motion tracking let clinicians review exercises remotely, reducing clinic visits and cutting review time by <b>about 58%</b>.</p></details>
+  </section>
+  <section id="projects" class="wrap area">
+    <div class="heading"><h2>Selected projects</h2></div>
+    <article class="feature" id="bigquery">
+      <div class="featureText">
+        <p class="kicker">Geotab Intern Innovation Challenge <span>/</span> Jul 2026</p>
+        <h3>workflow-bq-smart</h3>
+        <p>Which BigQuery table should an AI agent trust? I built the core of our five-person team’s agent, writing <b>34 of 35 commits</b>. Its six-step workflow checks the catalog and DataHub metadata for stale or deprecated tables before running SQL.</p>
+        <div class="tags"><span>BigQuery</span><span>DataHub</span><span>Agent evaluation</span></div>
+      </div>
+      <div class="results">
+        <div><div class="chart-label"><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="9" ry="4"/><path d="M3 6v12c0 6 18 6 18 0V6M3 12c0 6 18 6 18 0"/></svg>BigQuery <span>/</span> Evaluation</div>
+          <h4>Test domains answered correctly</h4>
+          <div class="segments"><span>CLI alone</span><i></i><i></i><i></i><i></i><strong>1/4</strong></div>
+          <div class="segments"><span>With agent</span><i></i><i></i><i></i><i></i><strong>4/4</strong></div>
+        </div>
+      </div>
+      <details class="evidence"><summary>How the agent avoided a 51% overcount</summary>
+        <div><p>When asked how many Jira issues were open, the CLI alone overstated the count by <b>51%</b>. The agent checked the source before running the query and returned the correct count.</p>
+        <p>Across the challenge’s four test domains, the agent answered correctly in all four, up from one with the CLI alone. In one A/B test, it made <b>62% fewer requests</b> and cost <b>about 60% less</b>.</p></div>
+      </details>
+    </article>
+    <article class="feature" id="memora">
+      <div class="featureText">
+        <p class="kicker">Self-hosted AI notebook <span>/</span> Oct 2026 – Present</p>
+        <h3>Memora</h3>
+        <p>I wanted to find a photo just by describing it. Memora combines PostgreSQL keyword search with pgvector so I can ask in English or Chinese and open the original image, PDF page or audio clip from a citation.</p>
+        <p>Checking which notes support each part of a question raised <b>citation recall from 88% to 96%</b> on 162 synthetic questions.</p>
+        <div class="tags"><span>Java 21</span><span>Spring Boot</span><span>pgvector</span><span>React</span><span>Ollama</span></div>
+        <div class="links"><a class="btn fill" href="https://richard202019wang.github.io/Memora/#demo">Try the demo <svg><use href="#ne"/></svg></a><a href="https://github.com/Richard202019Wang/Memora"><svg><use href="#git"/></svg>Source</a></div>
+      </div>
+      <button class="screen" id="screen" aria-label="Enlarge Memora's desktop and mobile screenshots">
+        <img class="desktop" src="assets/memora.png" alt="Memora shows a Mount Fuji photo beside a cited answer." width="1440" height="928">
+        <img class="phone" src="assets/memora-mobile.png" alt="The source reader on mobile" width="390" height="844">
+        <svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+      </button>
+      <details class="evidence" id="citations"><summary>How citation recall improved</summary>
+        <div class="study">
+          <div>
+            <p>Memora sometimes found all the relevant notes but left one out of the answer. I kept the same local Qwen3 4B model and changed how it chooses evidence.</p>
+            <p>One pass matches notes to each part of the question. A second checks which notes support the answer. If they disagree, a third reads the notes in reverse order. Memora keeps each note selected at least twice.</p>
+            <p>Each citation stores an attachment ID and a position so you can check the exact source yourself.</p>
+            <a class="textlink" href="https://github.com/Richard202019Wang/Memora/blob/main/docs/retrieval.md#phase-3-multi-source-reading-trial">Read the evaluation <svg><use href="#ne"/></svg></a>
+          </div>
+          <div class="comparison">
+            <h4>Citation recall</h4>
+            <p>Share of required sources cited</p>
+            <label for="cohort" class="visually-hidden">Choose a set of synthetic questions</label>
+            <select id="cohort" hidden></select>
+            <div aria-live="polite" aria-atomic="true">
+              <div class="measure" id="previous"><span>Before</span><span>176 of 200</span><b>88%</b><i aria-hidden="true" style="--rate:88%"></i></div>
+              <div class="measure" id="revised"><span>After</span><span>192 of 200</span><b>96%</b><i aria-hidden="true" style="--rate:96%"></i></div>
+            </div>
+            <p class="scope">Of the 162 synthetic questions, 36 were held out for testing. Some questions require more than one source.</p>
+          </div>
+        </div>
+      </details>
+      <details class="evidence"><summary>How two workers imported 640 notes without duplicates</summary>
+        <div><p>A retried upload could create the same note twice. I assigned each request an ID so a retry could reuse the existing result. PostgreSQL’s <code>FOR UPDATE SKIP LOCKED</code> lets a second worker take the next available batch while the first is busy.</p>
+        <p>In a local Kubernetes test, both workers imported <b>640 synthetic notes across 32 accounts</b> with no duplicates.</p>
+        <a class="textlink" href="https://github.com/Richard202019Wang/Memora/blob/main/docs/cluster.md">See the cluster test <svg><use href="#ne"/></svg></a></div>
+      </details>
+    </article>
+    <article class="feature" id="covid">
+      <div class="featureText">
+        <p class="kicker">Statistical analysis <span>/</span> Dec 2022</p>
+        <h3>COVID-19 mortality in Canada</h3>
+        <p>I compared multiple linear regression models in R using 536 daily observations. I used residual plots and influence diagnostics to check where the models fit poorly.</p>
+        <div class="tags"><span>R</span><span>ggplot2</span><span>Multiple regression</span></div>
+        <div class="links">
+          <a href="https://github.com/Richard202019Wang/Reasearch-on-factors-influence-new-death-by-Covid-19-using-multiple-linear-regression-model/blob/main/Reasearch%20on%20factors%20influence%20new%20death%20by%20Covid-19%20using%20multiple%20linear%20regression%20model.pdf">Read the report <svg><use href="#ne"/></svg></a>
+          <a href="https://github.com/Richard202019Wang/Reasearch-on-factors-influence-new-death-by-Covid-19-using-multiple-linear-regression-model/blob/main/final%20part3.Rmd"><svg><use href="#git"/></svg>R Markdown</a>
+        </div>
+      </div>
+      <figure class="split">
+        <figcaption>Model evaluation <span>536 observations</span></figcaption>
+        <svg viewBox="0 0 536 64" role="img" aria-label="400 observations in the training set and 136 in the test set">
+          <defs>
+            <pattern id="train-dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.85"/></pattern>
+            <pattern id="test-dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.85"/></pattern>
+          </defs>
+          <rect width="400" height="64" fill="url(#train-dots)"/>
+          <rect x="400" width="136" height="64" fill="url(#test-dots)"/>
+        </svg>
+        <div><span><b>400</b> Training</span><span><b>136</b> Test</span></div>
+      </figure>
+    </article>
+    <details class="more other"><summary>More from my GitHub</summary>
+      <div class="links"><a href="https://github.com/Richard202019Wang/TFCLUB-Full-Stack">TFClub <svg><use href="#ne"/></svg></a><a href="https://github.com/Richard202019Wang/AI-MI-Tagger/blob/main/tagger.py">Part-of-speech tagger <svg><use href="#ne"/></svg></a></div>
+    </details>
+  </section>
+  <section id="skills" class="wrap area">
+    <div class="heading"><h2>Technical skills</h2></div>
+    <dl class="skills">
+      <div><dt>Languages</dt><dd>Java, C#, Python, TypeScript, JavaScript, SQL, C++, C, R, Bash, Tcl</dd></div>
+      <div><dt>Backend &amp; web</dt><dd>Spring Boot, Spring Security, ASP.NET Core, EF Core, Django REST Framework, React, Redux, Node.js</dd></div>
+      <div><dt>Data &amp; ML</dt><dd>PostgreSQL, pgvector, SQLite, Redis, BigQuery, ClickHouse, Protobuf, JSON Schema, PyTorch, scikit-learn, NumPy</dd></div>
+      <div><dt>AI &amp; agents</dt><dd>RAG, Ollama, vector search, reranking, agent orchestration, evaluation, context engineering, Claude, OpenCode</dd></div>
+      <div><dt>Infrastructure</dt><dd>Docker, Kubernetes (GKE), OpenShift, Terraform, Helm, Argo CD, Vault, Git, GitHub Actions, GitLab CI/CD, Azure, Linux</dd></div>
+      <div><dt>Observability &amp; testing</dt><dd>OpenTelemetry, Grafana, Tempo, Prometheus, PromQL, JUnit, xUnit, Jest, Playwright, JMeter, Postman</dd></div>
+      <div><dt>Certification</dt><dd>SAS Advanced Programming</dd></div>
+    </dl>
+  </section>
+  <section id="education" class="wrap area">
+    <div class="heading"><h2>Education</h2></div>
+    <div class="schools">
+      <div><span class="period">Sep 2025 — May 2027 (expected)</span><h3>University of Waterloo</h3><p class="city"><svg aria-hidden="true"><use href="#pin"/></svg>Waterloo, ON</p><p>MEng, Electrical and Computer Engineering (Co-op)</p></div>
+      <div><span class="period">Sep 2020 — Jun 2025</span><h3>University of Toronto</h3><p class="city"><svg aria-hidden="true"><use href="#pin"/></svg>Toronto, ON</p><p>HBSc, Computer Science Specialist, Statistics Minor</p><p>High Distinction, Dean’s List (2020–2023, 2025)</p></div>
+    </div>
+  </section>
+  <section id="contact" class="area"><div class="wrap">
+    <p class="eyebrow"><i aria-hidden="true"></i>Toronto, Canada</p>
+    <h2>Let’s talk<span>.</span></h2>
+    <p>I expect to finish my MEng at Waterloo in May 2027. I’m looking for a full-time software engineering role.</p>
+    <div class="actions"><a href="mailto:canyangwangrichard@gmail.com">canyangwangrichard@gmail.com <svg><use href="#ne"/></svg></a><button id="copy" class="icon" aria-label="Copy email address"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H3V3h12v2"/></svg></button><span id="feedback" role="status"></span></div>
+  </div></section>
 </main>
-<script>
-(()=>{const root=document.documentElement,theme=document.getElementById('theme'),menu=document.getElementById('menu'),nav=document.getElementById('navigation');const sun='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>',moon='<svg viewBox="0 0 24 24"><path d="M20.5 14.1A8.7 8.7 0 0 1 9.9 3.5 8.8 8.8 0 1 0 20.5 14.1Z"/></svg>';function setTheme(t){root.dataset.theme=t;theme.innerHTML=t==='dark'?sun:moon;theme.setAttribute('aria-label',`Switch to ${t==='dark'?'light':'dark'} mode`);document.querySelector('meta[name="theme-color"]').content=t==='dark'?'#101820':'#f7f8fa';try{localStorage.setItem('portfolio-theme',t)}catch(e){}}try{setTheme(localStorage.getItem('portfolio-theme')==='dark'?'dark':'light')}catch(e){setTheme('light')}theme.addEventListener('click',()=>setTheme(root.dataset.theme==='dark'?'light':'dark'));function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open menu')}menu.addEventListener('click',()=>{if(nav.classList.contains('open'))closeMenu();else{nav.classList.add('open');menu.setAttribute('aria-expanded','true');menu.setAttribute('aria-label','Close menu')}});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});document.getElementById('copy').addEventListener('click',async()=>{const email='canyangwangrichard@gmail.com';try{await navigator.clipboard.writeText(email);document.getElementById('copy-status').textContent='Email address copied.'}catch(e){const input=document.createElement('textarea');input.value=email;input.style.position='fixed';input.style.opacity='0';document.body.append(input);input.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}input.remove();document.getElementById('copy-status').textContent=ok?'Email address copied.':'Copy unavailable. Select the email address above.'}});const links=[...nav.querySelectorAll('a')];if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){links.forEach(a=>a.removeAttribute('aria-current'));links.find(a=>a.hash==='#'+entry.target.id)?.setAttribute('aria-current','true')}},{rootMargin:'-15% 0px -65% 0px'});document.querySelectorAll('main section[id]:not(#top)').forEach(s=>observer.observe(s))}})();
-</script>
+<footer><div class="wrap"><span>© 2026 Canyang (Richard) Wang</span><a href="https://github.com/Richard202019Wang">GitHub</a><a href="https://www.linkedin.com/in/canyang-wang-758b58254">LinkedIn</a><a href="#top">Back to top <svg class="up"><use href="#arrow"/></svg></a></div></footer>
+<dialog id="screens" aria-label="Memora screenshots"><div><button id="desktop" aria-pressed="true">Desktop</button><button id="mobile" aria-pressed="false">Mobile</button><button type="button" class="icon" id="close" aria-label="Close screenshots"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><img alt="Memora reader with a sample citation" src="assets/memora.png"></dialog>
+<dialog id="quick" aria-label="Quick actions">
+  <div class="quick-query">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+    <input id="quick-find" role="combobox" aria-label="Find a section or action" aria-controls="quick-list" aria-expanded="true" aria-autocomplete="list" placeholder="Find a quick action…" spellcheck="false" autocomplete="off" autocapitalize="off">
+    <button type="button" aria-label="Close quick actions"><kbd>Esc</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+  <ul id="quick-list" role="listbox" aria-label="Sections and actions">
+    <li role="option" data-jump="experience" data-tags="work internships geotab alphawave jobs"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M3 12h18m-9-2v4"/></svg>Experience<small>Section</small></li>
+    <li role="option" data-jump="bigquery" data-tags="geotab bigquery agent sql"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3.5"/><path d="M4 6v12c0 5 16 5 16 0V6M4 12c0 5 16 5 16 0"/></svg>workflow-bq-smart<small>Project</small></li>
+    <li role="option" data-jump="memora" data-tags="ai notebook rag java search"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M9 3v18M3 8h4m-4 8h4m6-9h4"/></svg>Memora<small>Project</small></li>
+    <li role="option" data-jump="covid" data-tags="covid19 regression r statistics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8 16v-5m5 5V5m5 11V8"/></svg>COVID-19 mortality in Canada<small>Project</small></li>
+    <li role="option" data-jump="skills" data-tags="tech stack programming languages tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Technical skills<small>Section</small></li>
+    <li role="option" data-jump="education" data-tags="university toronto waterloo school"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v6q6 5 12 0v-6m4-2v7"/></svg>Education<small>Section</small></li>
+    <li role="option" data-jump="contact" data-tags="talk reach email"><svg aria-hidden="true"><use href="#mail"/></svg>Get in touch<small>Section</small></li>
+    <li role="option" data-task="resume" data-tags="cv pdf"><svg aria-hidden="true"><use href="#download"/></svg>Download résumé<small>PDF</small></li>
+    <li role="option" data-task="copy" data-tags="contact clipboard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4V3h12v1"/></svg>Copy email address<small>Action</small></li>
+    <li role="option" data-task="theme" data-tags="light dark mode"><svg aria-hidden="true"><use href="#moon"/></svg><span>Toggle theme</span><small>Action</small></li>
+  </ul>
+  <p role="status" hidden>No matches. Try a project or section.</p>
+  <div class="quick-hints" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> Navigate <kbd>↵</kbd> Select</div>
+</dialog>
 </body>
 </html>
