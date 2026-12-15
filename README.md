@@ -1,19 +1,21 @@
-# Richard Wang · Software engineering
+# Canyang (Richard) Wang · Software development
 
-[Open the portfolio](https://richard202019wang.github.io/Personal-CV/) · [Download the résumé](https://richard202019wang.github.io/Personal-CV/resume.pdf)
+[Portfolio](https://richard202019wang.github.io/Personal-CV/) · [Résumé](https://richard202019wang.github.io/Personal-CV/resume.pdf)
 
-![Richard Wang — Software developer in Toronto](assets/preview.png)
+![Richard Wang’s portfolio with the Toronto skyline at sunset](assets/preview.png)
 
-My portfolio opens with my work at Geotab and Alphawave Semi. The two featured projects explore how to check a BigQuery data source before querying it and how to trace an answer back to a note in Memora.
+The site opens with my work at Geotab and Alphawave Semi. Three projects show how `workflow-bq-smart` chooses BigQuery tables, how Memora handles missing citations and concurrent imports, and how I checked the fit of regression models for Canadian COVID-19 data.
 
-## Run locally
+## Local preview
 
-Open `index.html` or run `python3 -m http.server 8000 --bind 127.0.0.1` in this directory, then open [localhost](http://127.0.0.1:8000). GitHub Pages publishes the root of `main`. No build step, analytics, or external fonts are required.
+Run `python3 -m http.server 8000 --bind 127.0.0.1` and open [localhost](http://127.0.0.1:8000). The site serves its own fonts and images. It has no build step or analytics.
 
-## Maintain
+## Maintaining the site
 
-- Update experience in `index.html` and the public `resume.pdf` together.
-- Check keyboard navigation, both themes, mobile layouts, the screenshot dialog and the PDF download.
-- Compare evidence selection results against the [Memora evaluation](https://github.com/Richard202019Wang/Memora/blob/main/docs/evaluation/README.md). These results are specific to fixed candidate notes.
+- Keep the résumé, profile README and work history consistent. Test the local PDF download when replacing `resume.pdf`.
+- Test Ctrl/⌘ K, the mobile menu, both themes, the screenshot viewer and the citation comparison. The button under the skyline switches between the photograph and an illustrated night view. With reduced motion, the transition is immediate.
+- The COVID-19 plot shows the [training and test split](https://github.com/Richard202019Wang/Reasearch-on-factors-influence-new-death-by-Covid-19-using-multiple-linear-regression-model/blob/main/final%20part3.Rmd) in the original R code. Each dot is one observation. The colors group observations by sample, independent of the order in the dataset.
+- The chart in `site.js` uses the [four paired evaluations](https://github.com/Richard202019Wang/Memora/blob/main/docs/retrieval.md#phase-3-multi-source-reading-trial). Sum the counts before computing recall. Only 36 questions were held out. The chart measures the share of required sources cited.
+- The [worker test](https://github.com/Richard202019Wang/Memora/blob/main/docs/cluster.md) checks data integrity in a local Kubernetes cluster.
 
-The layout borrows Memora's paper colors, handwritten notes and typefaces. [Photo and font credits](assets/credits.txt) include [Manas Kale’s Toronto skyline](https://unsplash.com/photos/UWkDiZkcD80). The notebook screenshots use fictional examples.
+GitHub Pages serves the root of `main`. The portfolio uses local type and a skyline photograph divided into five panes. [Photo and font credits](assets/credits.txt) include the [Toronto skyline by Manas Kale](https://unsplash.com/photos/UWkDiZkcD80). Memora screenshots show a fictional notebook.

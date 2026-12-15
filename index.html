@@ -3,17 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fffdf8">
+  <meta name="theme-color" content="#fcfcfb">
   <title>Richard Wang — Software Engineer</title>
-  <meta name="description" content="Canyang (Richard) Wang builds backend systems, developer tools and applied AI in Toronto. Explore Memora, work at Geotab and Alphawave Semi, and projects in machine learning.">
+  <meta name="description" content="Canyang (Richard) Wang, software developer in Toronto. Explore my work at Geotab and Alphawave Semi, a BigQuery agent and Memora, my self-hosted AI notebook.">
   <link rel="canonical" href="https://richard202019wang.github.io/Personal-CV/">
   <meta property="og:title" content="Richard Wang — Software Engineer">
-  <meta property="og:description" content="Selected engineering projects, experience and résumé. Toronto, Canada.">
+  <meta property="og:description" content="Software development at Geotab and Alphawave Semi, a BigQuery agent and a self-hosted AI notebook.">
   <meta property="og:image" content="https://richard202019wang.github.io/Personal-CV/assets/preview.png">
   <link rel="icon" href="assets/mark.svg">
   <link rel="preload" as="font" href="assets/dm-sans.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script defer src="site.js"></script>
+  <script defer src="palette.js"></script>
 
 </head>
 <body id="top">
@@ -31,116 +32,160 @@
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="wrap bar">
-    <a class="brand" aria-label="Richard Wang, home" href="#top"><img src="assets/mark.svg" width="41" height="41" alt="">Richard Wang</a>
+    <a class="brand" aria-label="Richard Wang, home" href="#top">
+      <svg viewBox="0 0 75 36" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1 33V3h17c9 0 13 4 13 11 0 5-2.5 8-7 9.6L32 33H21L11 20v13Zm10-17h7q4 0 4-3.1t-4-3H11Zm19-13h10l4.5 17 5-17H57l5 17 4.5-17H75L66 33h-9l-4.4-15L48 33h-9Z"/></svg>
+    </a>
     <nav id="nav" aria-label="Primary"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a></nav>
     <div class="tools">
+      <button id="quick-trigger" type="button" aria-label="Quick actions" aria-haspopup="dialog" aria-controls="quick" aria-keyshortcuts="Meta+k Control+k" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+        <kbd aria-hidden="true">⌘ K</kbd>
+      </button>
       <button id="theme" class="icon" aria-label="Switch to dark theme"><svg><use href="#moon"/></svg></button>
-      <a href="#contact" class="btn small">Get in touch <svg><use href="#ne"/></svg></a>
+      <a href="#contact" class="btn small">Let’s talk <svg><use href="#ne"/></svg></a>
       <button id="menu" class="icon" aria-controls="nav" aria-expanded="false" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></svg></button>
     </div>
   </div>
 </header>
 <main id="main">
-  <div class="sky">
-    <section class="wrap hero" aria-labelledby="title">
-      <div class="lead">
-        <p class="status"><i></i> Open to 2027 new grad roles</p>
-        <h1 id="title">Hi, I’m<br>Richard <em>Wang.<svg viewBox="0 0 290 33" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffda37" d="M2 22C69 2 196-4 272 9l13 5-7 2 11 6-11-1 7 6C189 13 70 21 6 32l5-5-10 1 9-5Z"/></svg></em></h1>
-        <p class="summary">I’m a software developer in Toronto. I built fleet management tools at <b>Geotab</b> and Python automation tools at <b>Alphawave Semi</b>, now part of Qualcomm.</p>
-        <div class="actions"><a href="#experience" class="btn fill">My experience <svg class="down"><use href="#arrow"/></svg></a>
-        <a class="btn" href="resume.pdf" download="Canyang_Wang_Resume.pdf"><svg><use href="#download"/></svg>Résumé</a></div>
-        <div class="social"><a href="https://github.com/Richard202019Wang"><svg><use href="#git"/></svg>GitHub</a>
-          <a href="https://www.linkedin.com/in/canyang-wang-758b58254"><svg><use href="#in"/></svg>LinkedIn</a>
-          <a href="mailto:canyangwangrichard@gmail.com"><svg><use href="#mail"/></svg>Email</a>
-        </div>
+  <section class="wrap hero" aria-labelledby="title">
+    <div class="lead">
+      <p class="eyebrow"><i aria-hidden="true"></i>Software developer</p>
+      <h1 id="title">Richard Wang<span>.</span></h1>
+      <p class="summary">I build backend systems and developer tools, from fleet dashboards at <b>Geotab</b> to Python automation for <b>60+ engineers</b> at <b>Alphawave Semi</b>.</p>
+      <div class="actions">
+        <a class="btn fill" href="resume.pdf" download="Canyang_Wang_Resume.pdf">Résumé <svg><use href="#download"/></svg></a>
+        <a href="https://github.com/Richard202019Wang"><svg><use href="#git"/></svg>GitHub</a>
+        <a href="https://www.linkedin.com/in/canyang-wang-758b58254"><svg><use href="#in"/></svg>LinkedIn</a>
       </div>
-      <div class="collage">
-        <svg class="sketch" viewBox="0 0 600 500" aria-hidden="true">
-          <path stroke-width="4" d="M36 100 12 77m42 12L46 55m-19 65-26-6"/>
-          <path stroke-dasharray="6 9" stroke-width="2.8" d="M55 427q85 68 124 5c20-37-32-47-27-10 3 20 55 65 146 5m-16 -6 19 5-9 18"/>
-          <path stroke-width="3" fill="#ffdb3f" d="M512 27q4 25 22 28-21 3-23 27-4-21-23-26 21-5 24-29Z"/>
-          <path stroke-width="2.6" d="M548 10q3 14 14 15-10 3-12 16-3-13-14-15 11-3 12-16Z"/>
-        </svg>
-        <figure class="print"><img src="assets/toronto.webp" width="1200" height="820" alt="Toronto skyline in the evening sun"><figcaption>Toronto, Ontario <svg aria-hidden="true" viewBox="0 0 34 28"><path d="M17 26Q-3 14 3 5Q10-2 16 10Q24-3 31 4Q36 12 17 26Z"/></svg></figcaption></figure>
-        <div class="postit">
-          <svg class="clip" viewBox="0 0 36 92" aria-hidden="true"><path id="wire" d="M29 31v43a13 13 0 0 1-26 0V12C3-1 22-1 22 12v55c0 11-12 11-12 1V26"/><use href="#wire" stroke="#eee0b5" stroke-width="2"/></svg>
-          <strong>My focus</strong>
-          <span>Backend systems</span><span>Developer tools</span><span>Applied AI</span>
-        </div>
-      </div>
-    </section>
-  </div>
+      <p class="status"><i aria-hidden="true"></i>Open to 2027 new grad roles</p>
+    </div>
+    <figure class="cityscape">
+      <svg viewBox="0 0 584 438" role="img" aria-label="The Toronto skyline at sunset, seen through five vertical panes">
+        <defs><clipPath id="panes">
+          <rect x="0" y="121" width="75" height="207" rx="12"/>
+          <rect x="85" y="63" width="113" height="333" rx="14"/>
+          <rect x="208" y="0" width="156" height="438" rx="16"/>
+          <rect x="374" y="48" width="112" height="327" rx="14"/>
+          <rect x="496" y="112" width="88" height="191" rx="12"/>
+        </clipPath></defs>
+        <defs>
+          <clipPath id="scope"><circle id="lens" cx="275" cy="144" r="0"/></clipPath>
+          <linearGradient id="air" x1="0" y1="1" x2="1" y2="0">
+            <stop stop-color="#ff874e" stop-opacity=".1"/>
+            <stop offset=".7" stop-color="#ff5829"/>
+            <stop offset="1" stop-color="#ff7541"/>
+          </linearGradient>
+        </defs>
+        <g clip-path="url(#panes)">
+          <image href="assets/toronto.webp" width="584" height="438" preserveAspectRatio="xMidYMax slice"/>
+          <image href="assets/toronto-grid.svg" width="584" height="438" clip-path="url(#scope)"/>
+        </g>
+        <g class="scope-ring" opacity="0" fill="none" pointer-events="none">
+          <circle r="95" stroke="#fcfcfb" stroke-width="1.4"/>
+          <circle r="99" stroke="#ff7641" stroke-width="2.2" stroke-dasharray=".75 6.16"/>
+          <path stroke="#ff693a" stroke-width="2" d="M0-105v13M0 105V92M105 0H92M-105 0h13"/>
+        </g>
+        <g aria-hidden="true" class="signal" transform="translate(275 144)">
+          <circle r="15" fill="none" stroke="#ff7841" stroke-width="1.4" class="ripples"/>
+          <circle r="8" fill="#ff753f" fill-opacity=".25" stroke="#ff6a2f" stroke-width="1"/>
+          <circle r="3.8" fill="#ff6725" stroke="white" stroke-width="1.3"/>
+        </g>
+        <g class="connection" aria-hidden="true">
+          <path id="flight" d="M284 139Q404 48 530 60" stroke="url(#air)" stroke-dasharray="4 5" stroke-width="1.5" fill="none"/>
+          <g id="plane" transform="translate(530 60) rotate(6)">
+            <path fill="#ff5d22" d="M23 0-16-13l6 13-6 13Z"/>
+            <path fill="#972f14" d="m-10 0-6 13L23 0Z"/>
+            <path fill="#ff925c" d="m-10 0 33 0-34 4Z"/>
+          </g>
+        </g>
+      </svg>
+      <figcaption>
+        <svg aria-hidden="true"><use href="#pin"/></svg>Toronto, ON<span id="clock">Canada</span>
+        <span class="rule"></span>
+        <button id="blueprint" aria-label="Show blueprint" hidden>
+          <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M1 7l9-5 9 5-9 5ZM2 11l8 4 8-4m-16 4 8 4 8-4"/></svg>
+          <span>Blueprint</span>
+        </button>
+      </figcaption>
+    </figure>
+  </section>
   <section id="experience" class="wrap area">
-    <div class="heading"><h2>Work <em>experience</em></h2></div>
+    <div class="heading"><h2>Experience</h2><button class="expand" id="expand" hidden>Expand all</button></div>
     <div class="pair">
       <article class="job">
-        <div class="row">
-          <svg class="doodle" viewBox="0 0 60 60" aria-hidden="true">
-            <path fill="#ffdf53" d="m5 16 17-6 16 7 16-4 2 34-18 5-16-6-17 5Z"/><path d="M22 10v36m16-29v34"/>
-            <path d="M11 39q13-16 19-5t15 4" stroke-dasharray="3 4"/>
-            <path fill="#ffa38b" d="M37 31S25 18 25 12a12 12 0 0 1 24 1Q49 19 37 31Z"/><circle fill="white" cx="37" cy="13" r="4"/>
-          </svg><h3>Geotab</h3><span class="period">May – Dec 2026</span>
+        <div class="position">
+          <span class="period">May – Dec 2026</span>
+          <h3>Geotab</h3>
+          <h4>Software Developer Intern</h4><p class="sub">Device Management &amp; Observability</p>
         </div>
-        <h4>Software Developer Intern</h4><p class="sub">Device Management &amp; Observability</p>
-        <p>I made database outages visible on fleet dashboards by replacing <b>16 silent fallbacks</b> with retryable errors. I also cut repository context per AI worker from <b>6,500 to 300 tokens</b>.</p>
-        <details><summary>More about my work</summary><ul>
-          <li>Shipped five pages in MyAdmin with four access roles for device and fleet settings.</li>
-          <li>Used about 19,500 configuration records to filter out false alerts for devices with seatbelt detection turned off.</li>
-          <li>Reduced .NET analyzer warnings by 72% and added a CI check to prevent regressions.</li>
-          <li>Built a context catalog for 27 repositories from 2,443 Jira tickets.</li></ul>
+        <div class="impact"><strong>~95%</strong><span>less context per <br>AI worker</span></div>
+        <div class="description">
+        <p>I built a catalog for <b>27 repositories</b> from 2,443 Jira tickets, cutting context per AI worker from <b>6,500 to 300 tokens</b>.</p>
+        <p>I replaced <b>16 silent ClickHouse fallbacks</b> with clear errors and retry controls so fleet operators could tell a database outage from an empty result.</p>
+        <details><summary>Engineering details</summary><ul>
+          <li>Moved a Blazor console into MyAdmin, shipping five production pages with role-based access for four roles. Outages now return HTTP 503 with structured logs and retry controls.</li>
+          <li>Built an incremental BigQuery-to-ClickHouse pipeline with watermarks and atomic table swaps. About 19,500 configuration records helped suppress false alerts when seatbelt detection was intentionally disabled.</li>
+          <li>Cut Roslyn warnings by <b>72%</b> (1,139 to 315) and fixed three resource leaks. A tested CI ratchet enforces warnings-as-errors as the backlog shrinks.</li>
+          <li>Integrated Unleash across five repositories and isolated credentials in Vault. Teams could roll out features independently in RC and production without redeploying.</li>
+          <li>Fixed four release blockers in the Python service that coordinates AI workers.</li></ul>
           <a class="textlink" href="#bigquery">See my BigQuery project <svg class="down"><use href="#arrow"/></svg></a></details>
-        <div class="tags"><span>C#</span><span>ASP.NET Core</span><span>React</span><span>ClickHouse</span></div>
+        </div>
       </article>
       <article class="job">
-        <div class="row">
-          <svg class="doodle" viewBox="0 0 60 60" aria-hidden="true"><g transform="rotate(8 30 30)">
-            <path d="M17 4v52M30 4v52M43 4v52M4 17h52M4 30h52M4 43h52"/>
-            <rect fill="#c4baff" x="10" y="10" width="40" height="40" rx="6"/>
-            <path fill="#fffdf8" d="M20 20h20v20H20Z"/><path d="m30 23-5 8h6l-2 6 7-9h-6Z" fill="#ffde3e" stroke-width="1.5"/></g>
-          </svg><h3>Alphawave Semi</h3><span class="period">May 2023 – Sep 2024</span>
+        <div class="position">
+          <span class="period">May 2023 – Sep 2024</span>
+          <h3>Alphawave Semi</h3>
+          <h4>Software Engineering / DevOps</h4><p class="sub">Now part of Qualcomm</p>
         </div>
-        <h4>Software Engineering / DevOps</h4><p class="sub">Python automation &amp; compute infrastructure</p>
-        <p>At Alphawave Semi, now part of Qualcomm, I built Python tools to schedule recurring jobs and analyze their results. <b>60+ engineers</b> adopted them, reducing hands-on time per run by <b>about two-thirds</b>.</p>
-        <details><summary>More about my work</summary><ul>
-          <li>Added Tcl keyboard shortcuts to Synopsys tools to speed up repetitive tasks by about 3×.</li>
-          <li>Created Slurm and SGE dashboards and a Linux web app for per-user compute usage.</li>
-          <li>Documented reusable command-line workflows in Confluence.</li>
+        <div class="impact"><strong>60+</strong><span>engineers used <br>my Python tools</span></div>
+        <div class="description">
+        <p>I built Python tools that schedule jobs and analyze the results, cutting hands-on time per run by <b>about two-thirds</b>.</p>
+        <p>My Slurm and SGE dashboards helped teams track cluster usage and plan capacity.</p>
+        <details><summary>Engineering details</summary><ul>
+          <li>Added Tcl keyboard shortcuts to Synopsys tools, making repetitive tasks about <b>3× faster</b>.</li>
+          <li>Built a Linux web app that showed per-user compute usage to help investigate cluster issues.</li>
+          <li>Documented command-line workflows in Confluence so engineers could reuse them.</li>
         </ul></details>
-        <div class="tags"><span>Python</span><span>Tcl</span><span>Linux</span><span>Slurm</span><span>SGE</span></div>
+        </div>
       </article>
     </div>
     <details class="more"><summary>University of Toronto <span>Full-Stack Developer</span><span class="dates">Sep 2024 – Apr 2025</span></summary>
-      <p>Built a React and Node.js hiring platform used by 20+ applicants for the Department of Management. Automated emails and onboarding, refactored REST APIs and set up a mock database for regression tests.</p></details>
+      <p>At the Department of Management, I gathered requirements from the client, PM and UI/UX designer for an <b>HR system used by 20+ applicants</b>. I automated the process from application to onboarding, including email invitations, reviewer notifications and team assignment on approval.</p>
+      <p>I independently developed the React and TypeScript frontend, Django REST APIs and SQLite schema. I refactored undocumented code to restrict approvals to team owners and co-owners and added composite unique constraints to prevent duplicate requests. If an invitation email fails, the API clears the pending record so the team can retry.</p>
+    </details>
     <details class="more"><summary>University Health Network <span>Web Developer &amp; Project Designer</span><span class="dates">Jan 2023 – Dec 2024</span></summary>
-      <p>Built a home rehabilitation platform piloted with 10+ patients. Integrated WebRTC video calls and MediaPipe motion tracking, cutting clinician review time by about 58%.</p></details>
+      <p>At AIRR, I built and maintained a React and Node.js home rehabilitation platform on Azure for two years. I added guided exercises and video history, then managed onboarding and feedback for a pilot with <b>10+ patients</b>.</p>
+      <p>WebRTC calls and MediaPipe motion tracking let clinicians review exercises remotely, reducing clinic visits and cutting review time by <b>about 58%</b>.</p></details>
   </section>
   <section id="projects" class="wrap area">
-    <div class="heading"><h2>Selected <em>projects</em></h2></div>
+    <div class="heading"><h2>Selected projects</h2></div>
     <article class="feature" id="bigquery">
       <div class="featureText">
-        <p class="kicker">Geotab Intern Innovation Challenge</p>
-        <h3>BigQuery AI Agent</h3>
-        <p>A valid query can still answer the wrong question if it uses a stale table. I built the core of our five-person team’s agent to check catalog entries and DataHub metadata before querying.</p>
+        <p class="kicker">Geotab Intern Innovation Challenge <span>/</span> Jul 2026</p>
+        <h3>workflow-bq-smart</h3>
+        <p>Which BigQuery table should an AI agent trust? I built the core of our five-person team’s agent, writing <b>34 of 35 commits</b>. Its six-step workflow checks the catalog and DataHub metadata for stale or deprecated tables before running SQL.</p>
         <div class="tags"><span>BigQuery</span><span>DataHub</span><span>Agent evaluation</span></div>
       </div>
       <div class="results">
-        <div><h4>How often did we find the right answer?</h4>
-          <p>Test domains with correct answers</p>
-          <div><span>CLI alone</span><i></i><i></i><i></i><i></i><strong>1/4</strong></div>
-          <div><span>With agent</span><i></i><i></i><i></i><i></i><strong>4/4</strong></div>
+        <div><div class="chart-label"><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="9" ry="4"/><path d="M3 6v12c0 6 18 6 18 0V6M3 12c0 6 18 6 18 0"/></svg>BigQuery <span>/</span> Evaluation</div>
+          <h4>Test domains answered correctly</h4>
+          <div class="segments"><span>CLI alone</span><i></i><i></i><i></i><i></i><strong>1/4</strong></div>
+          <div class="segments"><span>With agent</span><i></i><i></i><i></i><i></i><strong>4/4</strong></div>
         </div>
       </div>
       <details class="evidence"><summary>How the agent avoided a 51% overcount</summary>
-        <div><p>In an open Jira issue count, the baseline overstated the total by 51%. Our six-step workflow checked which source to trust before running a query. It rejected stale or deprecated tables and returned the correct count. In a separate A/B comparison, requests fell 62% and cost fell about 60%.</p>
-        <p>These results describe the challenge tests.</p></div>
+        <div><p>When asked how many Jira issues were open, the CLI alone overstated the count by <b>51%</b>. The agent checked the source before running the query and returned the correct count.</p>
+        <p>Across the challenge’s four test domains, the agent answered correctly in all four, up from one with the CLI alone. In one A/B test, it made <b>62% fewer requests</b> and cost <b>about 60% less</b>.</p></div>
       </details>
     </article>
     <article class="feature" id="memora">
       <div class="featureText">
-        <p class="mono kicker">Personal project · Local AI</p>
+        <p class="kicker">Self-hosted AI notebook <span>/</span> Oct 2026 – Present</p>
         <h3>Memora</h3>
-        <p>I wanted to find a photo by asking a question in my own words. Memora searches notes, photos, PDFs and recordings locally, then links each answer to the evidence.</p>
-        <div class="tags"><span>Java</span><span>Spring Boot</span><span>pgvector</span><span>React</span><span>Ollama</span></div>
+        <p>I wanted to find a photo just by describing it. Memora combines PostgreSQL keyword search with pgvector so I can ask in English or Chinese and open the original image, PDF page or audio clip from a citation.</p>
+        <p>Checking which notes support each part of a question raised <b>citation recall from 88% to 96%</b> on 162 synthetic questions.</p>
+        <div class="tags"><span>Java 21</span><span>Spring Boot</span><span>pgvector</span><span>React</span><span>Ollama</span></div>
         <div class="links"><a class="btn fill" href="https://richard202019wang.github.io/Memora/#demo">Try the demo <svg><use href="#ne"/></svg></a><a href="https://github.com/Richard202019Wang/Memora"><svg><use href="#git"/></svg>Source</a></div>
       </div>
       <button class="screen" id="screen" aria-label="Enlarge Memora's desktop and mobile screenshots">
@@ -148,43 +193,109 @@
         <img class="phone" src="assets/memora-mobile.png" alt="The source reader on mobile" width="390" height="844">
         <svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
       </button>
-      <details class="evidence"><summary>Why I chose a 4B model for a 16 GB Mac</summary>
-        <div><p>I replayed 162 synthetic English and Chinese questions with the same candidate notes for each model. Every required source was already present. The smaller model matched the complete set more often and took half the time.</p>
-        <table><caption>Evidence selection after retrieval</caption><thead><tr><th>Model</th><th>Exact sets</th><th>Median</th><th>Extra sources</th></tr></thead>
-          <tbody><tr><th>Qwen3 4B</th><td>149 / 162</td><td>1.075 s</td><td>6</td></tr><tr><th>Qwen3 8B</th><td>145 / 162</td><td>2.161 s</td><td>17</td></tr></tbody></table>
-        <p>The 8B model found three more required sources overall. I chose 4B because it returned fewer irrelevant citations and kept the reader responsive.</p>
-        <div class="links"><a href="https://github.com/Richard202019Wang/Memora/blob/main/docs/evaluation/README.md">Evaluation <svg><use href="#ne"/></svg></a><a href="https://github.com/Richard202019Wang/Memora/blob/main/docs/delivery.md">Delivery &amp; rollback <svg><use href="#ne"/></svg></a></div></div>
+      <details class="evidence" id="citations"><summary>How citation recall improved</summary>
+        <div class="study">
+          <div>
+            <p>Memora sometimes found all the relevant notes but left one out of the answer. I kept the same local Qwen3 4B model and changed how it chooses evidence.</p>
+            <p>One pass matches notes to each part of the question. A second checks which notes support the answer. If they disagree, a third reads the notes in reverse order. Memora keeps each note selected at least twice.</p>
+            <p>Each citation stores an attachment ID and a position so you can check the exact source yourself.</p>
+            <a class="textlink" href="https://github.com/Richard202019Wang/Memora/blob/main/docs/retrieval.md#phase-3-multi-source-reading-trial">Read the evaluation <svg><use href="#ne"/></svg></a>
+          </div>
+          <div class="comparison">
+            <h4>Citation recall</h4>
+            <p>Share of required sources cited</p>
+            <label for="cohort" class="visually-hidden">Choose a set of synthetic questions</label>
+            <select id="cohort" hidden></select>
+            <div aria-live="polite" aria-atomic="true">
+              <div class="measure" id="previous"><span>Before</span><span>176 of 200</span><b>88%</b><i aria-hidden="true" style="--rate:88%"></i></div>
+              <div class="measure" id="revised"><span>After</span><span>192 of 200</span><b>96%</b><i aria-hidden="true" style="--rate:96%"></i></div>
+            </div>
+            <p class="scope">Of the 162 synthetic questions, 36 were held out for testing. Some questions require more than one source.</p>
+          </div>
+        </div>
+      </details>
+      <details class="evidence"><summary>How two workers imported 640 notes without duplicates</summary>
+        <div><p>A retried upload could create the same note twice. I assigned each request an ID so a retry could reuse the existing result. PostgreSQL’s <code>FOR UPDATE SKIP LOCKED</code> lets a second worker take the next available batch while the first is busy.</p>
+        <p>In a local Kubernetes test, both workers imported <b>640 synthetic notes across 32 accounts</b> with no duplicates.</p>
+        <a class="textlink" href="https://github.com/Richard202019Wang/Memora/blob/main/docs/cluster.md">See the cluster test <svg><use href="#ne"/></svg></a></div>
       </details>
     </article>
+    <article class="feature" id="covid">
+      <div class="featureText">
+        <p class="kicker">Statistical analysis <span>/</span> Dec 2022</p>
+        <h3>COVID-19 mortality in Canada</h3>
+        <p>I compared multiple linear regression models in R using 536 daily observations. I used residual plots and influence diagnostics to check where the models fit poorly.</p>
+        <div class="tags"><span>R</span><span>ggplot2</span><span>Multiple regression</span></div>
+        <div class="links">
+          <a href="https://github.com/Richard202019Wang/Reasearch-on-factors-influence-new-death-by-Covid-19-using-multiple-linear-regression-model/blob/main/Reasearch%20on%20factors%20influence%20new%20death%20by%20Covid-19%20using%20multiple%20linear%20regression%20model.pdf">Read the report <svg><use href="#ne"/></svg></a>
+          <a href="https://github.com/Richard202019Wang/Reasearch-on-factors-influence-new-death-by-Covid-19-using-multiple-linear-regression-model/blob/main/final%20part3.Rmd"><svg><use href="#git"/></svg>R Markdown</a>
+        </div>
+      </div>
+      <figure class="split">
+        <figcaption>Model evaluation <span>536 observations</span></figcaption>
+        <svg viewBox="0 0 536 64" role="img" aria-label="400 observations in the training set and 136 in the test set">
+          <defs>
+            <pattern id="train-dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.85"/></pattern>
+            <pattern id="test-dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.85"/></pattern>
+          </defs>
+          <rect width="400" height="64" fill="url(#train-dots)"/>
+          <rect x="400" width="136" height="64" fill="url(#test-dots)"/>
+        </svg>
+        <div><span><b>400</b> Training</span><span><b>136</b> Test</span></div>
+      </figure>
+    </article>
     <details class="more other"><summary>More from my GitHub</summary>
-      <div class="links"><a href="https://github.com/Richard202019Wang/311-project/blob/main/project/starter_code/part_a/ensemble.py">Student response prediction (Part A) <svg><use href="#ne"/></svg></a><a href="https://github.com/Richard202019Wang/TFCLUB-Full-Stack">TFClub <svg><use href="#ne"/></svg></a><a href="https://github.com/Richard202019Wang/AI-MI-Tagger/blob/main/tagger.py">Part-of-speech tagger <svg><use href="#ne"/></svg></a></div>
+      <div class="links"><a href="https://github.com/Richard202019Wang/TFCLUB-Full-Stack">TFClub <svg><use href="#ne"/></svg></a><a href="https://github.com/Richard202019Wang/AI-MI-Tagger/blob/main/tagger.py">Part-of-speech tagger <svg><use href="#ne"/></svg></a></div>
     </details>
   </section>
   <section id="skills" class="wrap area">
-    <div class="heading"><h2>Technical <em>skills</em></h2></div>
+    <div class="heading"><h2>Technical skills</h2></div>
     <dl class="skills">
       <div><dt>Languages</dt><dd>Java, C#, Python, TypeScript, JavaScript, SQL, C++, C, R, Bash, Tcl</dd></div>
-      <div><dt>Backend &amp; web</dt><dd>Spring Boot, Spring Security, ASP.NET Core, EF Core, Django REST Framework, React, Node.js</dd></div>
-      <div><dt>Data &amp; AI</dt><dd>PostgreSQL, pgvector, Redis, BigQuery, ClickHouse, Ollama, RAG, PyTorch, scikit-learn, agent evaluation</dd></div>
-      <div><dt>Infrastructure</dt><dd>Docker, Kubernetes, GKE, Terraform, Helm, Argo CD, GitHub Actions, GitLab CI/CD, Azure, Linux</dd></div>
-      <div><dt>Observability &amp; testing</dt><dd>OpenTelemetry, Grafana, Tempo, Prometheus, PromQL, JUnit, xUnit, Jest, Playwright, JMeter</dd></div>
+      <div><dt>Backend &amp; web</dt><dd>Spring Boot, Spring Security, ASP.NET Core, EF Core, Django REST Framework, React, Redux, Node.js</dd></div>
+      <div><dt>Data &amp; ML</dt><dd>PostgreSQL, pgvector, SQLite, Redis, BigQuery, ClickHouse, Protobuf, JSON Schema, PyTorch, scikit-learn, NumPy</dd></div>
+      <div><dt>AI &amp; agents</dt><dd>RAG, Ollama, vector search, reranking, agent orchestration, evaluation, context engineering, Claude, OpenCode</dd></div>
+      <div><dt>Infrastructure</dt><dd>Docker, Kubernetes (GKE), OpenShift, Terraform, Helm, Argo CD, Vault, Git, GitHub Actions, GitLab CI/CD, Azure, Linux</dd></div>
+      <div><dt>Observability &amp; testing</dt><dd>OpenTelemetry, Grafana, Tempo, Prometheus, PromQL, JUnit, xUnit, Jest, Playwright, JMeter, Postman</dd></div>
+      <div><dt>Certification</dt><dd>SAS Advanced Programming</dd></div>
     </dl>
   </section>
   <section id="education" class="wrap area">
     <div class="heading"><h2>Education</h2></div>
     <div class="schools">
-      <div><span class="period">Sep 2025 — May 2027 (expected)</span><h3>University of Waterloo</h3><p>MEng, Electrical and Computer Engineering (Co-op)</p></div>
-      <div><span class="period">Sep 2020 — Jun 2025</span><h3>University of Toronto</h3><p>HBSc, Computer Science Specialist, Statistics Minor</p><p>High Distinction, Dean’s List (2020–2023, 2025)</p></div>
+      <div><span class="period">Sep 2025 — May 2027 (expected)</span><h3>University of Waterloo</h3><p class="city"><svg aria-hidden="true"><use href="#pin"/></svg>Waterloo, ON</p><p>MEng, Electrical and Computer Engineering (Co-op)</p></div>
+      <div><span class="period">Sep 2020 — Jun 2025</span><h3>University of Toronto</h3><p class="city"><svg aria-hidden="true"><use href="#pin"/></svg>Toronto, ON</p><p>HBSc, Computer Science Specialist, Statistics Minor</p><p>High Distinction, Dean’s List (2020–2023, 2025)</p></div>
     </div>
   </section>
   <section id="contact" class="area"><div class="wrap">
-    <p class="status"><i></i> Toronto, Canada</p>
-    <h2>Get in touch<span>.</span></h2>
-    <p>I’m looking for full-time software engineering roles starting in 2027.</p>
+    <p class="eyebrow"><i aria-hidden="true"></i>Toronto, Canada</p>
+    <h2>Let’s talk<span>.</span></h2>
+    <p>I expect to finish my MEng at Waterloo in May 2027. I’m looking for a full-time software engineering role.</p>
     <div class="actions"><a href="mailto:canyangwangrichard@gmail.com">canyangwangrichard@gmail.com <svg><use href="#ne"/></svg></a><button id="copy" class="icon" aria-label="Copy email address"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H3V3h12v2"/></svg></button><span id="feedback" role="status"></span></div>
   </div></section>
 </main>
 <footer><div class="wrap"><span>© 2026 Canyang (Richard) Wang</span><a href="https://github.com/Richard202019Wang">GitHub</a><a href="https://www.linkedin.com/in/canyang-wang-758b58254">LinkedIn</a><a href="#top">Back to top <svg class="up"><use href="#arrow"/></svg></a></div></footer>
-<dialog aria-label="Memora screenshots"><div><button id="desktop" aria-pressed="true">Desktop</button><button id="mobile" aria-pressed="false">Mobile</button><button class="icon" id="close" aria-label="Close screenshots"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><img alt="Memora reader with a sample citation" src="assets/memora.png"></dialog>
+<dialog id="screens" aria-label="Memora screenshots"><div><button id="desktop" aria-pressed="true">Desktop</button><button id="mobile" aria-pressed="false">Mobile</button><button type="button" class="icon" id="close" aria-label="Close screenshots"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><img alt="Memora reader with a sample citation" src="assets/memora.png"></dialog>
+<dialog id="quick" aria-label="Quick actions">
+  <div class="quick-query">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+    <input id="quick-find" role="combobox" aria-label="Find a section or action" aria-controls="quick-list" aria-expanded="true" aria-autocomplete="list" placeholder="Find a quick action…" spellcheck="false" autocomplete="off" autocapitalize="off">
+    <button type="button" aria-label="Close quick actions"><kbd>Esc</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+  <ul id="quick-list" role="listbox" aria-label="Sections and actions">
+    <li role="option" data-jump="experience" data-tags="work internships geotab alphawave jobs"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M3 12h18m-9-2v4"/></svg>Experience<small>Section</small></li>
+    <li role="option" data-jump="bigquery" data-tags="geotab bigquery agent sql"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3.5"/><path d="M4 6v12c0 5 16 5 16 0V6M4 12c0 5 16 5 16 0"/></svg>workflow-bq-smart<small>Project</small></li>
+    <li role="option" data-jump="memora" data-tags="ai notebook rag java search"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M9 3v18M3 8h4m-4 8h4m6-9h4"/></svg>Memora<small>Project</small></li>
+    <li role="option" data-jump="covid" data-tags="covid19 regression r statistics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8 16v-5m5 5V5m5 11V8"/></svg>COVID-19 mortality in Canada<small>Project</small></li>
+    <li role="option" data-jump="skills" data-tags="tech stack programming languages tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Technical skills<small>Section</small></li>
+    <li role="option" data-jump="education" data-tags="university toronto waterloo school"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v6q6 5 12 0v-6m4-2v7"/></svg>Education<small>Section</small></li>
+    <li role="option" data-jump="contact" data-tags="talk reach email"><svg aria-hidden="true"><use href="#mail"/></svg>Get in touch<small>Section</small></li>
+    <li role="option" data-task="resume" data-tags="cv pdf"><svg aria-hidden="true"><use href="#download"/></svg>Download résumé<small>PDF</small></li>
+    <li role="option" data-task="copy" data-tags="contact clipboard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4V3h12v1"/></svg>Copy email address<small>Action</small></li>
+    <li role="option" data-task="theme" data-tags="light dark mode"><svg aria-hidden="true"><use href="#moon"/></svg><span>Toggle theme</span><small>Action</small></li>
+  </ul>
+  <p role="status" hidden>No matches. Try a project or section.</p>
+  <div class="quick-hints" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> Navigate <kbd>↵</kbd> Select</div>
+</dialog>
 </body>
 </html>
