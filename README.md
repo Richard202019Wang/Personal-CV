@@ -4,7 +4,7 @@
 
 ![Richard Wang’s portfolio with the Toronto skyline at sunset](assets/preview.png)
 
-The site opens with my work at Geotab and Alphawave Semi. Three projects show how `workflow-bq-smart` chooses BigQuery tables, how Memora handles missing citations and concurrent imports, and how I checked the fit of regression models for Canadian COVID-19 data.
+The site opens with my work at Geotab and Alphawave Semi. Three projects show how `workflow-bq-smart` chooses BigQuery tables, how Memora verifies citations, shares imports between workers, traces latency and recovers from failed upgrades, and how I checked the fit of regression models for Canadian COVID-19 data.
 
 ## Local preview
 

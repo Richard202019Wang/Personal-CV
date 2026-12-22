@@ -183,8 +183,8 @@
       <div class="featureText">
         <p class="kicker">Self-hosted AI notebook <span>/</span> Oct 2026 – Present</p>
         <h3>Memora</h3>
-        <p>I wanted to find a photo just by describing it. Memora combines PostgreSQL keyword search with pgvector so I can ask in English or Chinese and open the original image, PDF page or audio clip from a citation.</p>
-        <p>Checking which notes support each part of a question raised <b>citation recall from 88% to 96%</b> on 162 synthetic questions.</p>
+        <p>I built Memora to find photos by describing them in English or Chinese. It runs on my Mac and links each answer back to the original note, image, PDF page or audio clip.</p>
+        <p>I combined PostgreSQL keyword search with pgvector and added a second pass to check the sources. With the same local model, <b>citation recall rose from 88% to 96%</b> across 162 synthetic questions.</p>
         <div class="tags"><span>Java 21</span><span>Spring Boot</span><span>pgvector</span><span>React</span><span>Ollama</span></div>
         <div class="links"><a class="btn fill" href="https://richard202019wang.github.io/Memora/#demo">Try the demo <svg><use href="#ne"/></svg></a><a href="https://github.com/Richard202019Wang/Memora"><svg><use href="#git"/></svg>Source</a></div>
       </div>
@@ -193,32 +193,78 @@
         <img class="phone" src="assets/memora-mobile.png" alt="The source reader on mobile" width="390" height="844">
         <svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
       </button>
-      <details class="evidence" id="citations"><summary>How citation recall improved</summary>
-        <div class="study">
-          <div>
-            <p>Memora sometimes found all the relevant notes but left one out of the answer. I kept the same local Qwen3 4B model and changed how it chooses evidence.</p>
-            <p>One pass matches notes to each part of the question. A second checks which notes support the answer. If they disagree, a third reads the notes in reverse order. Memora keeps each note selected at least twice.</p>
-            <p>Each citation stores an attachment ID and a position so you can check the exact source yourself.</p>
-            <a class="textlink" href="https://github.com/Richard202019Wang/Memora/blob/main/docs/retrieval.md#phase-3-multi-source-reading-trial">Read the evaluation <svg><use href="#ne"/></svg></a>
-          </div>
+      <div class="engineering">
+        <section class="case" id="citations">
+          <h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>AI &amp; RAG</h4>
+          <p>A question about birthdays turned up two notes, but the answer mentioned only one. Qwen3 4B now checks the sources twice and reads them in reverse if the two checks disagree.</p>
           <div class="comparison">
-            <h4>Citation recall</h4>
-            <p>Share of required sources cited</p>
-            <label for="cohort" class="visually-hidden">Choose a set of synthetic questions</label>
-            <select id="cohort" hidden></select>
+            <div class="chart-head">
+              <label for="cohort">Citation recall</label>
+              <select id="cohort" aria-label="Citation recall by question set" hidden></select>
+            </div>
             <div aria-live="polite" aria-atomic="true">
               <div class="measure" id="previous"><span>Before</span><span>176 of 200</span><b>88%</b><i aria-hidden="true" style="--rate:88%"></i></div>
               <div class="measure" id="revised"><span>After</span><span>192 of 200</span><b>96%</b><i aria-hidden="true" style="--rate:96%"></i></div>
             </div>
-            <p class="scope">Of the 162 synthetic questions, 36 were held out for testing. Some questions require more than one source.</p>
           </div>
-        </div>
-      </details>
-      <details class="evidence"><summary>How two workers imported 640 notes without duplicates</summary>
-        <div><p>A retried upload could create the same note twice. I assigned each request an ID so a retry could reuse the existing result. PostgreSQL’s <code>FOR UPDATE SKIP LOCKED</code> lets a second worker take the next available batch while the first is busy.</p>
-        <p>In a local Kubernetes test, both workers imported <b>640 synthetic notes across 32 accounts</b> with no duplicates.</p>
-        <a class="textlink" href="https://github.com/Richard202019Wang/Memora/blob/main/docs/cluster.md">See the cluster test <svg><use href="#ne"/></svg></a></div>
-      </details>
+          <p class="scope">Share of required sources cited. I held out 36 of the 162 questions.</p>
+          <div class="code-links">
+            <a href="https://github.com/Richard202019Wang/Memora/blob/536fd11706bf5c2b6b88316e0ff894d49a6a9569/memora-server/src/main/java/com/memora/assistant/NoteIndex.java#L331-L356">Search <svg aria-hidden="true"><use href="#ne"/></svg></a>
+            <a href="https://github.com/Richard202019Wang/Memora/blob/536fd11706bf5c2b6b88316e0ff894d49a6a9569/memora-server/src/main/java/com/memora/assistant/LocalReranker.java#L80-L117">Reranking <svg aria-hidden="true"><use href="#ne"/></svg></a>
+            <a href="https://github.com/Richard202019Wang/Memora/blob/536fd11706bf5c2b6b88316e0ff894d49a6a9569/memora-server/src/main/java/com/memora/assistant/ShortNoteReader.java#L187-L218">Evidence <svg aria-hidden="true"><use href="#ne"/></svg></a>
+            <a href="https://github.com/Richard202019Wang/Memora/blob/536fd11706bf5c2b6b88316e0ff894d49a6a9569/docs/retrieval.md#phase-3-multi-source-reading-trial">Evaluation <svg aria-hidden="true"><use href="#ne"/></svg></a>
+          </div>
+        </section>
+        <section class="case" id="imports">
+          <h4><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="6" rx="1.5"/><path d="M12 8v4m-7 4v-4h14v4"/><rect x="2" y="16" width="6" height="6" rx="1.5"/><rect x="16" y="16" width="6" height="6" rx="1.5"/></svg>Distributed Systems</h4>
+          <p>I used PostgreSQL’s <code>SKIP LOCKED</code> so two workers could claim separate imports. Request IDs prevent duplicate uploads, and failed jobs retry with exponential backoff.</p>
+          <div class="work-share">
+            <div class="chart-head">Notes imported <strong>640</strong></div>
+            <div class="batches" aria-hidden="true"></div>
+            <div class="legend"><span>Worker A <b>390</b></span><span>Worker B <b>250</b></span></div>
+          </div>
+          <p class="scope">Local Kubernetes test across 32 accounts. No missing or duplicate notes.</p>
+          <div class="code-links">
+            <a href="https://github.com/Richard202019Wang/Memora/blob/536fd11706bf5c2b6b88316e0ff894d49a6a9569/memora-server/src/main/java/com/memora/batch/BatchWorker.java#L65-L90">Queue locking <svg aria-hidden="true"><use href="#ne"/></svg></a>
+            <a href="https://github.com/Richard202019Wang/Memora/blob/536fd11706bf5c2b6b88316e0ff894d49a6a9569/memora-server/src/main/java/com/memora/batch/BatchWorker.java#L91-L103">Retry logic <svg aria-hidden="true"><use href="#ne"/></svg></a>
+            <a href="https://github.com/Richard202019Wang/Memora/blob/536fd11706bf5c2b6b88316e0ff894d49a6a9569/docs/cluster.md#local-run-on-december-12-2026">Cluster test <svg aria-hidden="true"><use href="#ne"/></svg></a>
+          </div>
+        </section>
+        <section class="case" id="tracing">
+          <h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>Observability</h4>
+          <p>I added OpenTelemetry spans to time each step of a request. In this Grafana trace, ranking the notes took longer than reading them.</p>
+          <div class="latency">
+            <div class="chart-head">Request time <strong>3.30 s</strong></div>
+            <div><span>Retrieval</span><i style="--rate:22.875%"></i><b>366 ms</b></div>
+            <div><span>Ranking</span><i style="--rate:100%"></i><b>1,600 ms</b></div>
+            <div><span>Reading</span><i style="--rate:81.875%"></i><b>1,310 ms</b></div>
+          </div>
+          <p class="scope">One local request against eight synthetic notes. Bars show the three main stages.</p>
+          <div class="code-links">
+            <a href="https://github.com/Richard202019Wang/Memora/blob/536fd11706bf5c2b6b88316e0ff894d49a6a9569/memora-server/src/main/java/com/memora/ops/LocalTracing.java#L86-L124">OpenTelemetry <svg aria-hidden="true"><use href="#ne"/></svg></a>
+            <a href="https://github.com/Richard202019Wang/Memora/blob/536fd11706bf5c2b6b88316e0ff894d49a6a9569/docs/tracing.md#worked-example">Grafana trace <svg aria-hidden="true"><use href="#ne"/></svg></a>
+          </div>
+        </section>
+        <section class="case" id="recovery">
+          <h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6"/></svg>DevOps &amp; Reliability</h4>
+          <p>GitHub Actions publishes ARM64 and AMD64 images. My local upgrade script tests each release on a database copy so a failed check can restart the old version safely.</p>
+          <div class="release-flow">
+            <div class="chart-head">Local upgrade</div>
+            <div class="flow">
+              <span>Health check</span>
+              <svg viewBox="0 0 60 80" aria-hidden="true" preserveAspectRatio="none"><path d="M0 40h20q10 0 10-10V10q0-10 10-10h20"/><path d="M0 40h20q10 0 10 10v20q0 10 10 10h20"/></svg>
+              <div><span><small>Pass</small>Promote</span><span><small>Fail</small>Roll back</span></div>
+            </div>
+          </div>
+          <p class="scope">I verify encrypted backups by restoring them in an isolated PostgreSQL container.</p>
+          <div class="code-links">
+            <a href="https://github.com/Richard202019Wang/Memora/blob/536fd11706bf5c2b6b88316e0ff894d49a6a9569/.github/workflows/verify.yml#L112-L139">CI/CD <svg aria-hidden="true"><use href="#ne"/></svg></a>
+            <a href="https://github.com/Richard202019Wang/Memora/blob/536fd11706bf5c2b6b88316e0ff894d49a6a9569/scripts/delivery.py#L152-L192">Rollback <svg aria-hidden="true"><use href="#ne"/></svg></a>
+            <a href="https://github.com/Richard202019Wang/Memora/blob/536fd11706bf5c2b6b88316e0ff894d49a6a9569/scripts/private-backup.py#L41-L59">Backups <svg aria-hidden="true"><use href="#ne"/></svg></a>
+            <a href="https://github.com/Richard202019Wang/Memora/blob/536fd11706bf5c2b6b88316e0ff894d49a6a9569/scripts/verify-backup.sh#L24-L49">Restore test <svg aria-hidden="true"><use href="#ne"/></svg></a>
+          </div>
+        </section>
+      </div>
     </article>
     <article class="feature" id="covid">
       <div class="featureText">
@@ -285,7 +331,7 @@
   <ul id="quick-list" role="listbox" aria-label="Sections and actions">
     <li role="option" data-jump="experience" data-tags="work internships geotab alphawave jobs"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M3 12h18m-9-2v4"/></svg>Experience<small>Section</small></li>
     <li role="option" data-jump="bigquery" data-tags="geotab bigquery agent sql"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3.5"/><path d="M4 6v12c0 5 16 5 16 0V6M4 12c0 5 16 5 16 0"/></svg>workflow-bq-smart<small>Project</small></li>
-    <li role="option" data-jump="memora" data-tags="ai notebook rag java search"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M9 3v18M3 8h4m-4 8h4m6-9h4"/></svg>Memora<small>Project</small></li>
+    <li role="option" data-jump="memora" data-tags="ai notebook rag java search distributed systems workers observability tracing grafana opentelemetry devops reliability rollback backups"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M9 3v18M3 8h4m-4 8h4m6-9h4"/></svg>Memora<small>Project</small></li>
     <li role="option" data-jump="covid" data-tags="covid19 regression r statistics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8 16v-5m5 5V5m5 11V8"/></svg>COVID-19 mortality in Canada<small>Project</small></li>
     <li role="option" data-jump="skills" data-tags="tech stack programming languages tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Technical skills<small>Section</small></li>
     <li role="option" data-jump="education" data-tags="university toronto waterloo school"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v6q6 5 12 0v-6m4-2v7"/></svg>Education<small>Section</small></li>
