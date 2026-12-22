@@ -103,13 +103,6 @@
   select.onchange = compare;
   compare();
 
-  // A link from the profile should open the evidence, including on a fresh visit.
-  function openStudy() {
-    if (location.hash === '#citations') $('citations').open = true;
-  }
-  openStudy();
-  window.addEventListener('hashchange', openStudy);
-
   // A pointer can inspect one spot. Keyboard and touch can toggle the entire drawing.
   const city = document.querySelector('.cityscape');
   const skyline = city.querySelector('svg');
